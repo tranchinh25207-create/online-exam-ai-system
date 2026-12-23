@@ -1,4 +1,12 @@
-# Đồ án 1 — Hệ thống Thi Trắc Nghiệm Trực Tuyến & Giám Sát AI (C&T Academy)
+# Đồ án 1 
+
+## HỆ THỐNG THI TRẮC NGHIỆM TRỰC TUYẾN (C&T Academy)
+## Nhóm sinh viên thực hiện : NHÓM 4
+
+| STT | Họ và tên | MSSV | Vai trò |
+| :-: | :--- | :---: | :--- |
+| 1 | Trần Thị Chinh | `25071162` | Phát triển hệ thống & tích hợp giám sát AI |
+| 2 | Thành viên 2 | `25071192` | Thiết kế ERD và lưu trữ dữ liệu |
 
 ## Hướng dẫn cài đặt
 - Mở trực tiếp `index.html` hoặc `login.html` bằng trình duyệt hiện đại (khuyến nghị chạy qua Live Server trong VS Code để cấp quyền camera và nạp tệp ổn định).
