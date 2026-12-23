@@ -38,10 +38,47 @@
 24. Sắp xếp và tra cứu danh sách thí sinh, mã đề, môn học và điểm số trên giao diện quản trị.
 
 ## Giao diện
-- Cổng đăng nhập & xác thực OTP (`login.html`)
-- Cổng giảng viên & các trang quản trị (`teacher.html`, `nhom-hoc-phan.html`, `cau-hoi.html`, `nguoi-dung.html`, `mon-hoc.html`, `phan-cong.html`, `de-kiem-tra.html`, `thong-bao.html`, `danh-sach-da-thi.html`)
-- Cổng thí sinh & tiền kiểm camera (`student.html`)
-- Phòng thi trắc nghiệm có giám sát AI (`exam.html`) và trang kết quả (`result.html`)
+ ### Cổng đăng nhập:
+ <img width="1920" height="1080" alt="Ảnh chụp màn hình (386)" src="https://github.com/user-attachments/assets/5bad7e33-63e3-4401-b056-a1d01d5cc142" />
+ 
+## Cổng giảng viên và các trang quản trị
+
+### Trang Nhóm học phần
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (388)" src="https://github.com/user-attachments/assets/5bb75089-df5e-4279-8910-75f4364e5642" />
+
+### Trang câu hỏi
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (389)" src="https://github.com/user-attachments/assets/766b2447-f47e-4449-b2b2-764d498610db" />
+
+### Trang người dùng
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (390)" src="https://github.com/user-attachments/assets/bc3ae20f-902c-404b-9cfb-99ce88ebb2f0" />
+
+### Trang môn học
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (391)" src="https://github.com/user-attachments/assets/7921e5d2-a05f-4e7d-a655-0d78929ac8c4" />
+
+### Trang phân công
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (392)" src="https://github.com/user-attachments/assets/70acc4b9-3437-4b1b-8386-c2f69bf8ca0a" />
+
+### Trang đề kiểm tra
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (393)" src="https://github.com/user-attachments/assets/ad75754c-3577-454e-8815-44e8f5a64dba" />
+
+### Trang thông báo
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (394)" src="https://github.com/user-attachments/assets/7d1f5fcd-3d1e-4ad0-8373-36bb7eca2609" />
+
+### Trang danh sách đã thi
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (395)" src="https://github.com/user-attachments/assets/e47b5dbd-3988-4ac6-ae03-46d5a9112214" />
+
+## Cổng người dùng ( Thí sinh)
+
+ ### Giao diện trước khi vào thi 
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (398)" src="https://github.com/user-attachments/assets/f4f41b5b-7e6b-4116-b402-8ad8a5ff4bff" />
+
+### Giao diện làm bài thi
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (347)" src="https://github.com/user-attachments/assets/7133e3ff-6a28-4971-b5fa-e9508e57fd09" />
+
+### Giao diện nộp bài thi
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (403)" src="https://github.com/user-attachments/assets/cc5968b2-69b2-4132-98da-40996b499709" />
+
+
 
 ## Kế hoạch phát triển tiếp theo (Repo Roadmap)
 - **Kiến trúc dữ liệu:** Chuyển bộ dữ liệu lưu cục bộ bằng `localStorage` (JSON) sang CSDL quan hệ (SQL Server / MySQL) qua API có xác thực token.
