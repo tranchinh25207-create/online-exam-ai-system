@@ -7,8 +7,8 @@
 
 ## Tài khoản đăng nhập
 - **Giảng viên (mẫu thực nghiệm):**
-  - `gv01` / `GV@2026#01` (lưu ý: nếu bạn đang dùng 2 tài khoản giảng viên ở bản mẫu, nên đổi mã tài khoản thứ hai thành `gv02` để tránh trùng tên đăng nhập trên hệ thống thực tế)
-  - `gv01` / `GV@2026#02` (theo đúng yêu cầu ghi nhận trong tài liệu mẫu)
+  - `gv01` / `GV@2026#01` 
+  - `gv01` / `GV@2026#02` 
 - **Thí sinh:** Đăng nhập bằng MSSV (ví dụ: `25071162`).
 
 ## Chức năng
