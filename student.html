@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thí sinh - C&T Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* THANH ĐIỀU HƯỚNG BÊN TRÁI */
+    aside {
+      width: 240px;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    nav button {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    nav button:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    nav button.active {
+      background-color: #ffffff;
+      color: #1d4ed8;
+      font-weight: bold;
+    }
+
+    .logout-link {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .logout-link:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* NỘI DUNG CHÍNH BÊN PHẢI */
+    main {
+      flex: 1;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 26px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .student-box {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .student-avatar-mini {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .student-box span {
+      display: block;
+      font-size: 11.5px;
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    /* 2 BIỂU TƯỢNG GÓC PHẢI TRÊN CÙNG */
+    .icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .top-icon-btn {
+      position: relative;
+      height: 42px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .top-icon-btn:hover,
+    .top-icon-btn.active {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* DROPDOWN THÔNG BÁO (KIỂU ẢNH 3) */
+    .notif-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      z-index: 600;
+      display: none;
+    }
+
+    .notif-dropdown.open {
+      display: block;
+    }
+
+    .notif-head {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .notif-head-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .notif-head-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .notif-list {
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      background-color: #ffffff;
+      text-align: left;
+      width: 100%;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+    }
+
+    .notif-item.unread {
+      background-color: #eff6ff;
+    }
+
+    .notif-item:hover {
+      background-color: #f1f5f9;
+    }
+
+    .notif-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-text {
+      font-size: 13px;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .notif-sub {
+      font-size: 12px;
+      color: #2563eb;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-time {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .notif-empty {
+      padding: 20px;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    /* MODAL CẬP NHẬT TÀI KHOẢN (KIỂU ẢNH 1 & 2) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(680px, 100%);
+      max-height: 90vh;
+      background-color: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-top {
+      padding: 14px 18px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-top h3 {
+      font-size: 17px;
+      color: #0f172a;
+    }
+
+    .modal-tabs {
+      display: flex;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 18px;
+      background-color: #ffffff;
+      gap: 16px;
+    }
+
+    .modal-tab-btn {
+      padding: 11px 4px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-size: 14px;
+      font-weight: bold;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .modal-tab-btn.active {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+    }
+
+    .modal-content {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .form-row-inline {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .avatar-preview {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .form-msg {
+      font-size: 13px;
+      font-weight: bold;
+      color: #15803d;
+      min-height: 18px;
+    }
+
+    .form-msg.err {
+      color: #b91c1c;
+    }
+
+    /* CÁC KHỐI NỘI DUNG GỐC */
+    .panel {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .clock-note {
+      font-size: 13.5px;
+      color: #475569;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .exam-window {
+      font-size: 13px;
+      font-weight: bold;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    .exam-status-text {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 7px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+
+    .btn:disabled {
+      background-color: #cbd5e1;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .btn-light {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-light:hover {
+      background-color: #f1f5f9;
+    }
+
+    .course-detail {
+      margin-top: 20px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .course-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .course-detail-head h3 {
+      font-size: 17px;
+      color: #1d4ed8;
+    }
+
+    .lesson-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .lesson-list li {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lesson-note {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cam-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .cam-status-ok {
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .cam-status-err {
+      color: #b91c1c;
+      font-weight: bold;
+    }
+
+    .bottom-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .strip-item {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+
+    .strip-item strong {
+      display: block;
+      color: #1d4ed8;
+      margin-bottom: 2px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      aside {
+        width: 100%;
+      }
+      .bottom-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="brand">
+        C&T Academy
+        <small>Cổng dành cho thí sinh</small>
+      </div>
+
+      <nav>
+        <button type="button" id="tabHocPhan" class="active" onclick="showTab('hocphan')">
+          Học Phần
+        </button>
+        <button type="button" id="tabBaiThi" onclick="showTab('baithi')">
+          Bài thi
+        </button>
+      </nav>
+    </div>
+
+    <a href="login.html" class="logout-link">Đăng xuất</a>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>CHÀO MỪNG THÍ SINH</h1>
+        <p>Chọn mục Học Phần hoặc Bài thi ở thanh bên trái để bắt đầu.</p>
+      </div>
+
+      <div class="header-right">
+        <div class="student-box">
+          <div class="student-avatar-mini" id="headerAvatar">CT</div>
+          <div>
+            <span>Thí sinh</span>
+            <strong id="studentName">Trần Thị Chinh - 25071162</strong>
+          </div>
+        </div>
+
+        <div class="icon-actions">
+          <button type="button" class="top-icon-btn" id="bellBtn" aria-label="Thông báo" onclick="toggleNotifDropdown(event)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="bell-badge" id="bellBadge">0</span>
+          </button>
+
+          <button type="button" class="top-icon-btn" id="accountBtn" aria-label="Cập nhật tài khoản" onclick="openAccountModal('profile')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="notif-dropdown" id="notifDropdown" onclick="event.stopPropagation()">
+            <div class="notif-head">
+              <span>Thông báo</span>
+              <div class="notif-head-actions">
+                <button type="button" class="notif-head-btn" onclick="markAllNotifsRead()">Đọc tất cả</button>
+              </div>
+            </div>
+            <div class="notif-list" id="notifDropdownList"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="sectionHocPhan" class="panel">
+      <h2>Danh sách học phần</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div>
+            <h3>Học phần 1: Thiết kế Web</h3>
+            <p>Tài liệu ôn tập HTML, CSS và giao diện web cơ bản.</p>
+          </div>
+          <div>
+            <button type="button" class="btn" onclick="openCourse('web')">Xem học phần</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Học phần 2: Mạng máy tính</h3>
+            <p>Ôn tập giao thức mạng, mô hình phân lớp và câu hỏi luyện tập.</p>
+          </div>
+          <div>
+            <button type="button" class="btn" onclick="openCourse('network')">Xem học phần</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Học phần 3: Cơ sở dữ liệu</h3>
+            <p>Tổng hợp câu hỏi trắc nghiệm và bài tập thực hành.</p>
+          </div>
+          <div>
+            <button type="button" class="btn" onclick="openCourse('db')">Xem học phần</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="courseDetailBox" class="course-detail hidden">
+        <div class="course-detail-head">
+          <h3 id="detailTitle">Tên học phần</h3>
+          <button type="button" class="btn-light" onclick="closeCourse()">Đóng</button>
+        </div>
+        <p id="detailDesc" style="font-size: 14px; color: #475569;"></p>
+
+        <ul class="lesson-list" id="detailLessons"></ul>
+
+        <div class="lesson-note" id="detailNote">
+          Bấm "Xem tóm tắt" ở từng bài để xem nội dung ôn tập nhanh.
+        </div>
+
+        <div class="detail-actions">
+          <button type="button" class="btn" onclick="showTab('baithi')">Sang mục Bài thi</button>
+          <button type="button" class="btn-light" onclick="closeCourse()">Quay lại danh sách</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sectionBaiThi" class="panel hidden">
+      <div class="panel-head">
+        <h2>Danh sách bài thi</h2>
+        <div class="clock-note" id="currentClockText">Giờ hiện tại: --:--:--</div>
+      </div>
+
+      <div class="card-grid" id="examListGrid"></div>
+
+      <div class="cam-box">
+        <div id="camStatus">Camera giám sát: Chưa cấp quyền (bắt buộc nhấn Cho phép để vào làm bài)</div>
+        <button type="button" class="btn" onclick="requestCameraPermission()">Kiểm tra & cấp quyền camera</button>
+      </div>
+    </section>
+
+    <div class="bottom-strip">
+      <div class="strip-item">
+        <strong>Ổn định phiên thi</strong>
+        Tự ghi nhận đáp án khi làm bài.
+      </div>
+      <div class="strip-item">
+        <strong>Giám sát minh bạch</strong>
+        Bắt buộc cho phép camera trước khi vào ca.
+      </div>
+      <div class="strip-item">
+        <strong>Dễ thao tác</strong>
+        Chuyển nhanh giữa Học Phần và Bài thi.
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL CẬP NHẬT TÀI KHOẢN -->
+  <div class="modal-backdrop" id="accountModal" onclick="if(event.target===this)closeAccountModal()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Thông tin tài khoản thí sinh</h3>
+        <button type="button" class="btn-light" onclick="closeAccountModal()">Đóng</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" id="tabProfileBtn" onclick="switchAccountTab('profile')">Hồ sơ</button>
+        <button type="button" class="modal-tab-btn" id="tabPasswordBtn" onclick="switchAccountTab('password')">Mật khẩu</button>
+      </div>
+
+      <div class="modal-content" id="accountProfilePane">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="avatar-preview" id="profileAvatarPreview">CT</div>
+          <div class="form-group" style="flex:1;">
+            <label for="accAvatarFile">Ảnh đại diện mới</label>
+            <input type="file" id="accAvatarFile" accept="image/*" onchange="handleAvatarChange(event)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="accFullName">Họ và tên</label>
+          <input type="text" id="accFullName" />
+        </div>
+
+        <div class="form-group">
+          <label for="accCode">Mã sinh viên</label>
+          <input type="text" id="accCode" />
+        </div>
+
+        <div class="form-group">
+          <label for="accEmail">Địa chỉ email</label>
+          <input type="email" id="accEmail" />
+        </div>
+
+        <div class="form-group">
+          <label>Giới tính</label>
+          <div class="form-row-inline">
+            <label><input type="radio" name="accGender" value="Nam" /> Nam</label>
+            <label><input type="radio" name="accGender" value="Nữ" /> Nữ</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="accDob">Ngày sinh</label>
+          <input type="date" id="accDob" />
+        </div>
+
+        <div class="form-msg" id="profileMsg"></div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn" onclick="saveAccountProfile()">Cập nhật hồ sơ</button>
+        </div>
+      </div>
+
+      <div class="modal-content hidden" id="accountPasswordPane">
+        <div class="form-group">
+          <label for="pwdCurrent">Mật khẩu hiện tại</label>
+          <input type="password" id="pwdCurrent" />
+        </div>
+        <div class="form-group">
+          <label for="pwdNew">Mật khẩu mới</label>
+          <input type="password" id="pwdNew" />
+        </div>
+        <div class="form-group">
+          <label for="pwdConfirm">Xác nhận mật khẩu mới</label>
+          <input type="password" id="pwdConfirm" />
+        </div>
+        <div class="form-msg" id="pwdMsg"></div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn" onclick="saveAccountPassword()">Đổi mật khẩu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM CHI TIẾT THÔNG BÁO -->
+  <div class="modal-backdrop" id="notifDetailModal" onclick="if(event.target===this)closeNotifDetailModal()">
+    <div class="modal-card" style="width:min(540px,100%);">
+      <div class="modal-top">
+        <h3 id="notifDetailTitle">Chi tiết thông báo</h3>
+        <button type="button" class="btn-light" onclick="closeNotifDetailModal()">Đóng</button>
+      </div>
+      <div class="modal-content" id="notifDetailBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const NOTIF_STORAGE_KEY = 'ct_announcements_v1';
+    const READ_NOTIF_KEY = 'ct_student_read_notifs_v1';
+    const PROFILE_STORAGE_KEY = 'ct_student_profile_v1';
+
+    const coursesData = {
+      web: {
+        title: 'Học phần 1: Thiết kế Web',
+        desc: 'Ôn lại cấu trúc tài liệu HTML, định dạng CSS và cách chia bố cục trang.',
+        lessons: [
+          { name: 'Bài 1: Thẻ HTML cơ bản và cấu trúc trang', summary: 'Nắm các thẻ tiêu đề, đoạn văn, danh sách, nút bấm và chia vùng nội dung.' },
+          { name: 'Bài 2: CSS Grid, Flexbox và màu sắc', summary: 'Sắp xếp cột hàng linh hoạt, căn chỉnh khoảng cách và hiển thị trên màn hình nhỏ.' },
+          { name: 'Bài 3: Tương tác cơ bản với JavaScript', summary: 'Bắt sự kiện click, ẩn/hiện khối nội dung và xử lý dữ liệu trên trình duyệt.' }
+        ]
+      },
+      network: {
+        title: 'Học phần 2: Mạng máy tính',
+        desc: 'Tổng hợp kiến thức về truyền thông mạng, địa chỉ và giao thức cơ bản.',
+        lessons: [
+          { name: 'Bài 1: Tổng quan mạng và mô hình phân lớp', summary: 'Phân biệt vai trò từng tầng và cách dữ liệu đóng gói khi truyền đi.' },
+          { name: 'Bài 2: Địa chỉ IP và định tuyến cơ bản', summary: 'Hiểu cách nhận diện thiết bị trong mạng nội bộ và chuyển gói tin giữa các mạng.' },
+          { name: 'Bài 3: Giao thức truyền tải và ứng dụng', summary: 'So sánh đặc điểm truyền tin tin cậy và cách hoạt động của các giao thức phổ biến.' }
+        ]
+      },
+      db: {
+        title: 'Học phần 3: Cơ sở dữ liệu',
+        desc: 'Ôn tập thiết kế bảng dữ liệu, khóa chính/khóa ngoại và truy vấn cơ bản.',
+        lessons: [
+          { name: 'Bài 1: Thực thể, thuộc tính và mối quan hệ', summary: 'Xác định bảng dữ liệu, khóa chính và liên kết giữa các bảng.' },
+          { name: 'Bài 2: Chuẩn hóa dữ liệu và ràng buộc', summary: 'Tránh dư thừa dữ liệu và đảm bảo tính toàn vẹn khi thêm/sửa/xóa.' },
+          { name: 'Bài 3: Truy vấn chọn lọc, sắp xếp và tổng hợp', summary: 'Ôn các câu lệnh truy vấn điều kiện, nối bảng và thống kê cơ bản.' }
+        ]
+      }
+    };
+
+    const bootTime = new Date();
+    const openNowStart = new Date(bootTime.getTime() - 5 * 60 * 1000);
+
+    const examsData = [
+      {
+        id: 'exam-morning-20m',
+        title: 'Bài kiểm tra 20 phút - Mạng máy tính',
+        info: 'Thời lượng: 20 phút • Trắc nghiệm trực tuyến.',
+        getWindow: function (now) {
+          const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 7, 0, 0, 0);
+          const end = new Date(start.getTime() + 20 * 60 * 1000);
+          return { start: start, end: end };
+        }
+      },
+      {
+        id: 'exam-active-now',
+        title: 'Bài kiểm tra đang mở - Lập trình C / C++',
+        info: 'Thời lượng: 30 phút • Bắt buộc bật camera giám sát.',
+        getWindow: function () {
+          const start = new Date(openNowStart.getTime());
+          const end = new Date(start.getTime() + 30 * 60 * 1000);
+          return { start: start, end: end };
+        }
+      },
+      {
+        id: 'exam-web',
+        title: 'Bài thi giữa kỳ - Thiết kế Web',
+        info: 'Thời lượng: 45 phút • Bắt buộc bật camera giám sát.',
+        getWindow: function (now) {
+          const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 19, 30, 0, 0);
+          const end = new Date(start.getTime() + 45 * 60 * 1000);
+          return { start: start, end: end };
+        }
+      },
+      {
+        id: 'exam-final',
+        title: 'Bài thi kết thúc học phần - Cơ sở dữ liệu',
+        info: 'Thời lượng: 75 phút • Bắt buộc bật camera giám sát.',
+        getWindow: function (now) {
+          const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 21, 0, 0, 0);
+          const end = new Date(start.getTime() + 75 * 60 * 1000);
+          return { start: start, end: end };
+        }
+      }
+    ];
+
+    let cameraAllowed = false;
+    let tempAvatarData = '';
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function getStudentProfile() {
+      let defaultCode = '25071162';
+      try {
+        const s = JSON.parse(localStorage.getItem('ct_academy_session') || 'null');
+        if (s && s.role === 'student' && s.user && s.user.trim().length >= 4) {
+          defaultCode = s.user.trim();
+        }
+      } catch (e) {}
+
+      const fallback = {
+        fullName: 'Trần Thị Chinh',
+        code: defaultCode,
+        email: 'sv' + defaultCode + '@vnu.edu.vn',
+        gender: 'Nữ',
+        dob: '2007-11-25',
+        avatar: '',
+        password: ''
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          return Object.assign({}, fallback, saved);
+        }
+      } catch (e) {}
+      return fallback;
+    }
+
+    function renderProfileHeader() {
+      const p = getStudentProfile();
+      document.getElementById('studentName').textContent = p.fullName + ' - ' + p.code;
+
+      const mini = document.getElementById('headerAvatar');
+      const preview = document.getElementById('profileAvatarPreview');
+      const initials = (p.fullName || 'CT').split(' ').slice(-2).map(function (w) { return w[0] || ''; }).join('').toUpperCase() || 'CT';
+
+      if (p.avatar) {
+        mini.innerHTML = '<img src="' + esc(p.avatar) + '" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />';
+        preview.innerHTML = '<img src="' + esc(p.avatar) + '" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />';
+      } else {
+        mini.textContent = initials;
+        preview.textContent = initials;
+      }
+    }
+
+    function getReadIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(READ_NOTIF_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveReadIds(arr) {
+      try { localStorage.setItem(READ_NOTIF_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function getNotifications() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY) || '[]');
+        if (Array.isArray(arr) && arr.length) return arr;
+      } catch (e) {}
+
+      return [
+        {
+          id: 'TB-DEMO-1',
+          type: 'Thông báo đề thi',
+          target: 'Tất cả sinh viên',
+          title: 'Thông báo đề thi sắp diễn ra: Kiểm tra giữa kỳ - Lập trình C / C++',
+          content: 'Vui lòng kiểm tra lịch thi và bật camera trước khi vào làm bài.',
+          time: '2026-12-22 08:00'
+        }
+      ];
+    }
+
+    function renderNotifications() {
+      const list = getNotifications();
+      const readIds = getReadIds();
+      const unreadCount = list.filter(function (n) { return readIds.indexOf(n.id) === -1; }).length;
+
+      const badge = document.getElementById('bellBadge');
+      badge.textContent = String(unreadCount);
+      badge.style.display = unreadCount > 0 ? 'inline-flex' : 'none';
+
+      const wrap = document.getElementById('notifDropdownList');
+      if (!list.length) {
+        wrap.innerHTML = '<div class="notif-empty">Chưa có thông báo nào từ giáo viên.</div>';
+        return;
+      }
+
+      wrap.innerHTML = list.map(function (n) {
+        const isUnread = readIds.indexOf(n.id) === -1;
+        return (
+          '<button type="button" class="notif-item' + (isUnread ? ' unread' : '') + '" onclick="openNotifDetail(\'' + esc(n.id) + '\')">' +
+            '<div class="notif-avatar">GV</div>' +
+            '<div class="notif-body">' +
+              '<div class="notif-text"><strong>Giáo viên</strong> đã gửi ' + esc(n.type || 'thông báo') + ' đến <strong>' + esc(n.target || 'sinh viên') + '</strong></div>' +
+              '<div class="notif-sub">' + esc(n.title || '') + '</div>' +
+              '<div class="notif-time">' + esc(n.time || '') + '</div>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    function toggleNotifDropdown(e) {
+      e.stopPropagation();
+      const dd = document.getElementById('notifDropdown');
+      const btn = document.getElementById('bellBtn');
+      const willOpen = !dd.classList.contains('open');
+      dd.classList.toggle('open', willOpen);
+      btn.classList.toggle('active', willOpen);
+      renderNotifications();
+    }
+
+    function markAllNotifsRead() {
+      const ids = getNotifications().map(function (n) { return n.id; });
+      saveReadIds(ids);
+      renderNotifications();
+    }
+
+    function openNotifDetail(id) {
+      const n = getNotifications().find(function (item) { return item.id === id; });
+      if (!n) return;
+
+      const readIds = getReadIds();
+      if (readIds.indexOf(id) === -1) {
+        readIds.push(id);
+        saveReadIds(readIds);
+      }
+      renderNotifications();
+
+      document.getElementById('notifDetailTitle').textContent = n.title || 'Chi tiết thông báo';
+      document.getElementById('notifDetailBody').innerHTML =
+        '<div style="font-size:12.5px;color:#64748b;">Gửi tới: <strong>' + esc(n.target || '') + '</strong> • ' + esc(n.time || '') + '</div>' +
+        '<div style="font-size:14px;color:#0f172a;white-space:pre-line;line-height:1.55;margin-top:6px;">' + esc(n.content || '') + '</div>';
+      document.getElementById('notifDetailModal').classList.add('open');
+    }
+
+    function closeNotifDetailModal() {
+      document.getElementById('notifDetailModal').classList.remove('open');
+    }
+
+    function openAccountModal(tab) {
+      document.getElementById('notifDropdown').classList.remove('open');
+      document.getElementById('bellBtn').classList.remove('active');
+
+      const p = getStudentProfile();
+      tempAvatarData = p.avatar || '';
+      document.getElementById('accFullName').value = p.fullName || '';
+      document.getElementById('accCode').value = p.code || '';
+      document.getElementById('accEmail').value = p.email || '';
+      document.getElementById('accDob').value = p.dob || '';
+      document.querySelectorAll('input[name="accGender"]').forEach(function (r) {
+        r.checked = r.value === p.gender;
+      });
+      document.getElementById('profileMsg').textContent = '';
+      document.getElementById('pwdMsg').textContent = '';
+
+      switchAccountTab(tab || 'profile');
+      document.getElementById('accountModal').classList.add('open');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('accountModal').classList.remove('open');
+    }
+
+    function switchAccountTab(tab) {
+      const isProfile = tab === 'profile';
+      document.getElementById('accountProfilePane').classList.toggle('hidden', !isProfile);
+      document.getElementById('accountPasswordPane').classList.toggle('hidden', isProfile);
+      document.getElementById('tabProfileBtn').classList.toggle('active', isProfile);
+      document.getElementById('tabPasswordBtn').classList.toggle('active', !isProfile);
+    }
+
+    function handleAvatarChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        tempAvatarData = String(reader.result || '');
+        document.getElementById('profileAvatarPreview').innerHTML =
+          '<img src="' + esc(tempAvatarData) + '" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAccountProfile() {
+      const current = getStudentProfile();
+      const fullName = document.getElementById('accFullName').value.trim();
+      const code = document.getElementById('accCode').value.trim();
+      const email = document.getElementById('accEmail').value.trim();
+      const dob = document.getElementById('accDob').value;
+      const genderEl = document.querySelector('input[name="accGender"]:checked');
+      const msg = document.getElementById('profileMsg');
+
+      if (!fullName || !code) {
+        msg.className = 'form-msg err';
+        msg.textContent = 'Vui lòng nhập đầy đủ họ tên và mã sinh viên.';
+        return;
+      }
+
+      const updated = Object.assign({}, current, {
+        fullName: fullName,
+        code: code,
+        email: email,
+        dob: dob,
+        gender: genderEl ? genderEl.value : 'Nữ',
+        avatar: tempAvatarData
+      });
+
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(updated));
+        localStorage.setItem('ct_academy_session', JSON.stringify({ role: 'student', user: code }));
+      } catch (e) {}
+
+      renderProfileHeader();
+      msg.className = 'form-msg';
+      msg.textContent = 'Đã cập nhật hồ sơ thành công.';
+    }
+
+    function saveAccountPassword() {
+      const cur = document.getElementById('pwdCurrent').value;
+      const next = document.getElementById('pwdNew').value;
+      const conf = document.getElementById('pwdConfirm').value;
+      const msg = document.getElementById('pwdMsg');
+
+      if (!next || next.length < 4) {
+        msg.className = 'form-msg err';
+        msg.textContent = 'Mật khẩu mới phải có ít nhất 4 ký tự.';
+        return;
+      }
+      if (next !== conf) {
+        msg.className = 'form-msg err';
+        msg.textContent = 'Xác nhận mật khẩu mới không khớp.';
+        return;
+      }
+
+      const current = getStudentProfile();
+      if (current.password && cur && cur !== current.password) {
+        msg.className = 'form-msg err';
+        msg.textContent = 'Mật khẩu hiện tại không đúng.';
+        return;
+      }
+
+      current.password = next;
+      try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(current)); } catch (e) {}
+
+      document.getElementById('pwdCurrent').value = '';
+      document.getElementById('pwdNew').value = '';
+      document.getElementById('pwdConfirm').value = '';
+      msg.className = 'form-msg';
+      msg.textContent = 'Đã cập nhật mật khẩu.';
+    }
+
+    document.addEventListener('click', function () {
+      document.getElementById('notifDropdown').classList.remove('open');
+      document.getElementById('bellBtn').classList.remove('active');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.getElementById('notifDropdown').classList.remove('open');
+        closeAccountModal();
+        closeNotifDetailModal();
+      }
+    });
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function formatHm(d) {
+      return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    function formatRemaining(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return mins + ' phút ' + pad2(secs) + ' giây';
+    }
+
+    function renderExamCards() {
+      const grid = document.getElementById('examListGrid');
+      grid.innerHTML = '';
+
+      examsData.forEach(function (exam) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const topDiv = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.textContent = exam.title;
+        const pInfo = document.createElement('p');
+        pInfo.textContent = exam.info;
+        const pWindow = document.createElement('div');
+        pWindow.className = 'exam-window';
+        pWindow.id = 'win-' + exam.id;
+        const pStatus = document.createElement('div');
+        pStatus.className = 'exam-status-text';
+        pStatus.id = 'status-' + exam.id;
+
+        topDiv.appendChild(h3);
+        topDiv.appendChild(pInfo);
+        topDiv.appendChild(pWindow);
+        topDiv.appendChild(pStatus);
+
+        const bottomDiv = document.createElement('div');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn';
+        btn.id = 'btn-' + exam.id;
+        btn.textContent = 'Chưa đến giờ';
+        btn.disabled = true;
+        btn.onclick = function () { handleEnterExam(exam); };
+
+        bottomDiv.appendChild(btn);
+        card.appendChild(topDiv);
+        card.appendChild(bottomDiv);
+        grid.appendChild(card);
+      });
+    }
+
+    function updateExamsClock() {
+      const now = new Date();
+      document.getElementById('currentClockText').textContent =
+        'Giờ hiện tại: ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+
+      examsData.forEach(function (exam) {
+        const win = exam.getWindow(now);
+        const winEl = document.getElementById('win-' + exam.id);
+        const statusEl = document.getElementById('status-' + exam.id);
+        const btnEl = document.getElementById('btn-' + exam.id);
+        if (!winEl || !statusEl || !btnEl) return;
+
+        winEl.textContent = 'Khung giờ: ' + formatHm(win.start) + ' - ' + formatHm(win.end);
+
+        if (now.getTime() < win.start.getTime()) {
+          btnEl.disabled = true;
+          btnEl.textContent = 'Chưa đến giờ';
+          statusEl.textContent = 'Mở sau: ' + formatRemaining(win.start.getTime() - now.getTime());
+        } else if (now.getTime() >= win.start.getTime() && now.getTime() < win.end.getTime()) {
+          btnEl.disabled = false;
+          btnEl.textContent = 'Vào làm bài';
+          statusEl.textContent = 'Thời gian làm bài còn lại: ' + formatRemaining(win.end.getTime() - now.getTime());
+        } else {
+          btnEl.disabled = true;
+          btnEl.textContent = 'Đã hết giờ';
+          statusEl.textContent = 'Đã đóng ca thi lúc ' + formatHm(win.end);
+        }
+      });
+    }
+
+    async function requestCameraPermission() {
+      const statusEl = document.getElementById('camStatus');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        cameraAllowed = false;
+        localStorage.setItem('ct_camera_granted', 'false');
+        statusEl.className = 'cam-status-err';
+        statusEl.textContent = 'Camera giám sát: Không khả dụng trên trang này (cần mở qua localhost hoặc HTTPS).';
+        return false;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        const hasVideo = stream.getVideoTracks().length > 0;
+        stream.getTracks().forEach(function (track) { track.stop(); });
+
+        if (!hasVideo) {
+          cameraAllowed = false;
+          localStorage.setItem('ct_camera_granted', 'false');
+          statusEl.className = 'cam-status-err';
+          statusEl.textContent = 'Camera giám sát: Không tìm thấy thiết bị camera.';
+          return false;
+        }
+
+        cameraAllowed = true;
+        localStorage.setItem('ct_camera_granted', 'true');
+        statusEl.className = 'cam-status-ok';
+        statusEl.textContent = 'Camera giám sát: Đã cho phép. Bạn có thể bấm Vào làm bài để sang trang làm bài.';
+        return true;
+      } catch (err) {
+        cameraAllowed = false;
+        localStorage.setItem('ct_camera_granted', 'false');
+        statusEl.className = 'cam-status-err';
+        statusEl.textContent = 'Camera giám sát: Bạn chưa cho phép camera nên không thể vào làm bài.';
+        return false;
+      }
+    }
+
+    async function handleEnterExam(exam) {
+      const now = new Date();
+      const win = exam.getWindow(now);
+      if (now.getTime() < win.start.getTime() || now.getTime() >= win.end.getTime()) {
+        updateExamsClock();
+        return;
+      }
+
+      const ok = await requestCameraPermission();
+      if (!ok) {
+        alert('Bạn phải nhấn Cho phép camera giám sát thì mới được vào làm bài.');
+        return;
+      }
+
+      localStorage.setItem('ct_selected_exam', JSON.stringify({
+        id: exam.id,
+        title: exam.title,
+        endTimeMs: win.end.getTime()
+      }));
+
+      window.location.href = 'exam.html';
+    }
+
+    function openCourse(key) {
+      const course = coursesData[key];
+      if (!course) return;
+
+      document.getElementById('detailTitle').textContent = course.title;
+      document.getElementById('detailDesc').textContent = course.desc;
+      document.getElementById('detailNote').textContent = 'Bấm "Xem tóm tắt" ở từng bài để xem nội dung ôn tập nhanh.';
+
+      const listEl = document.getElementById('detailLessons');
+      listEl.innerHTML = '';
+
+      course.lessons.forEach(function (lesson) {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = lesson.name;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-light';
+        btn.textContent = 'Xem tóm tắt';
+        btn.onclick = function () {
+          document.getElementById('detailNote').textContent = lesson.name + ': ' + lesson.summary;
+        };
+
+        li.appendChild(span);
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+
+      document.getElementById('courseDetailBox').classList.remove('hidden');
+      document.getElementById('courseDetailBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeCourse() {
+      document.getElementById('courseDetailBox').classList.add('hidden');
+    }
+
+    function showTab(tab) {
+      const isHocPhan = tab === 'hocphan';
+      document.getElementById('sectionHocPhan').classList.toggle('hidden', !isHocPhan);
+      document.getElementById('sectionBaiThi').classList.toggle('hidden', isHocPhan);
+
+      document.getElementById('tabHocPhan').classList.toggle('active', isHocPhan);
+      document.getElementById('tabBaiThi').classList.toggle('active', !isHocPhan);
+    }
+
+    renderProfileHeader();
+    renderNotifications();
+    renderExamCards();
+    updateExamsClock();
+    setInterval(updateExamsClock, 1000);
+    setInterval(renderNotifications, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Giáo viên - C&T Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #eff6ff;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .dashboard-shell {
+      display: grid;
+      grid-template-columns: 256px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-box {
+      padding: 8px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: #dbeafe;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      background-color: transparent;
+      color: #eff6ff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background-color: #ffffff;
+      color: #1d4ed8;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .teacher-chip {
+      font-size: 12.5px;
+      color: #e0f2fe;
+      padding: 0 6px;
+    }
+
+    .logout-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .logout-link:hover {
+      background-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .main-area {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      background-color: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+      font-size: 22px;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .topbar-sub {
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .teacher-badge {
+      background-color: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1d4ed8;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .content-card {
+      background-color: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 17px;
+      color: #1e3a8a;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: bold;
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .menu-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .menu-card {
+      background-color: #f8fbff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .menu-card.selected {
+      border-color: #1d4ed8;
+      background-color: #eff6ff;
+    }
+
+    .menu-card h3 {
+      font-size: 16px;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .menu-card p {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .go-btn {
+      align-self: flex-start;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .go-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    @media (max-width: 1120px) {
+      .menu-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .dashboard-shell {
+        grid-template-columns: 1fr;
+      }
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .nav-btn {
+        width: auto;
+      }
+      .menu-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-title">C&T Academy</div>
+          <div class="brand-sub">Cổng hỗ trợ giáo viên</div>
+        </div>
+
+        <nav class="nav-list" id="teacherNavList" aria-label="Thanh dashboard giáo viên">
+          <button type="button" class="nav-btn active" data-menu="nhom-hoc-phan" onclick="selectMenu('nhom-hoc-phan', false)">
+            Nhóm học phần
+          </button>
+          <button type="button" class="nav-btn" data-menu="cau-hoi" onclick="selectMenu('cau-hoi', false)">
+            Câu hỏi
+          </button>
+          <button type="button" class="nav-btn" data-menu="nguoi-dung" onclick="selectMenu('nguoi-dung', false)">
+            Người dùng
+          </button>
+          <button type="button" class="nav-btn" data-menu="mon-hoc" onclick="selectMenu('mon-hoc', false)">
+            Môn học
+          </button>
+          <button type="button" class="nav-btn" data-menu="phan-cong" onclick="selectMenu('phan-cong', false)">
+            Phân công
+          </button>
+          <button type="button" class="nav-btn" data-menu="de-kiem-tra" onclick="selectMenu('de-kiem-tra', false)">
+            Đề kiểm tra
+          </button>
+          <button type="button" class="nav-btn" data-menu="thong-bao" onclick="selectMenu('thong-bao', false)">
+            Thông báo
+          </button>
+          <button type="button" class="nav-btn" data-menu="danh-sach-da-thi" onclick="selectMenu('danh-sach-da-thi', false)">
+            Danh sách đã thi
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="teacher-chip" id="teacherSidebarName">Giáo viên: Chế độ xem trước</div>
+        <a href="login.html" class="logout-link" onclick="logoutTeacher()">Đăng xuất</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="mainHeading">CHÀO MỪNG QUÝ THẦY/ CÔ ĐẾN VỚI C&T ACADEMY</h1>
+          <p class="topbar-sub">Danh sách các mục trên thanh bên trái — bấm để chuyển sang mục tương ứng.</p>
+        </div>
+        <div class="teacher-badge" id="teacherHeaderBadge">Giáo viên • C&T Academy</div>
+      </header>
+
+      <section class="content-card">
+        <div class="section-head">
+          <h2>Các mục quản lý</h2>
+          <span class="section-tag" id="activeMenuTag">Đang chọn: Nhóm học phần</span>
+        </div>
+
+        <div class="menu-cards-grid" id="menuCardsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TEACHER_MENUS = [
+      { key: 'nhom-hoc-phan', label: 'Nhóm học phần', url: 'nhom-hoc-phan.html' },
+      { key: 'cau-hoi', label: 'Câu hỏi', url: 'cau-hoi.html' },
+      { key: 'nguoi-dung', label: 'Người dùng', url: 'nguoi-dung.html' },
+      { key: 'mon-hoc', label: 'Môn học', url: 'mon-hoc.html' },
+      { key: 'phan-cong', label: 'Phân công', url: 'phan-cong.html' },
+      { key: 'de-kiem-tra', label: 'Đề kiểm tra', url: 'de-kiem-tra.html' },
+      { key: 'thong-bao', label: 'Thông báo', url: 'thong-bao.html' },
+      { key: 'danh-sach-da-thi', label: 'Danh sách đã thi', url: 'danh-sach-da-thi.html' }
+    ];
+
+    let currentMenuKey = 'nhom-hoc-phan';
+
+    function renderTeacherSession() {
+      const raw = localStorage.getItem('ct_academy_session');
+      const sideEl = document.getElementById('teacherSidebarName');
+      const badgeEl = document.getElementById('teacherHeaderBadge');
+
+      if (!raw) {
+        sideEl.textContent = 'Giáo viên: Chế độ xem trước';
+        badgeEl.textContent = 'Giáo viên • C&T Academy';
+        return;
+      }
+
+      try {
+        const s = JSON.parse(raw);
+        const name = s && s.user ? String(s.user) : 'Giảng viên';
+        sideEl.textContent = 'Giáo viên: ' + name;
+        badgeEl.textContent = 'Xin chào, ' + name;
+      } catch (e) {
+        sideEl.textContent = 'Giáo viên: Đã đăng nhập';
+      }
+    }
+
+    function renderRightMenuCards() {
+      const grid = document.getElementById('menuCardsGrid');
+      grid.innerHTML = '';
+
+      TEACHER_MENUS.forEach(function (item) {
+        const isSelected = item.key === currentMenuKey;
+        const card = document.createElement('div');
+        card.className = 'menu-card' + (isSelected ? ' selected' : '');
+
+        const top = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.textContent = item.label;
+
+        const p = document.createElement('p');
+        p.textContent = 'Chuyển sang trang ' + item.label;
+
+        top.appendChild(h3);
+        top.appendChild(p);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'go-btn';
+        btn.textContent = 'Vào mục →';
+        btn.onclick = function () {
+          if (item.url) {
+            window.location.href = item.url;
+          }
+        };
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+    }
+
+    function selectMenu(menuKey, shouldNavigate) {
+      const found = TEACHER_MENUS.find(function (m) {
+        return m.key === menuKey;
+      });
+      if (!found) return;
+
+      currentMenuKey = menuKey;
+      document.querySelectorAll('#teacherNavList .nav-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-menu') === menuKey);
+      });
+      document.getElementById('activeMenuTag').textContent = 'Đang chọn: ' + found.label;
+      renderRightMenuCards();
+
+      if (shouldNavigate && found.url) {
+        window.location.href = found.url;
+      }
+    }
+
+    function logoutTeacher() {
+      localStorage.removeItem('ct_academy_session');
+    }
+
+    renderTeacherSession();
+    selectMenu('nhom-hoc-phan', false);
+  </script>
+</body>
+</html>
