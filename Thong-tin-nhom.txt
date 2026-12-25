@@ -1,0 +1,10 @@
+Dự án: C&T Academy (Hệ thống thi trắc nghiệm trực tuyến)
+Môn học: Đò Án 1
+
+Sinh viên nhóm: 04
+1. Trần Thị Chinh - 25071162
+2. Nguyễn Ngọc Bích Trà - 25071192
+
+Tài khoản demo ( Admin):
+1. gv01- GV@2026#01
+2. gv02- GV@2026#02
