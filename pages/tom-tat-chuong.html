@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tóm tắt chương - C&T Academy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; min-height: 100vh; padding: 28px 18px; }
+    .container { max-width: 920px; margin: 0 auto; }
+
+    .topbar {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 18px 22px; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .topbar h1 { font-size: 22px; color: #1d4ed8; }
+    .topbar .sub { font-size: 13.5px; color: #475569; margin-top: 4px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #0f172a; font-size: 13.5px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; font-weight: 600; }
+    .btn-primary:hover { background: #1e40af; }
+
+    .panel {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 22px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .panel-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; color: #0f172a; }
+
+    /* Màn 1: Danh sách chương 1 cột */
+    .chapter-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .chapter-card {
+      border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px;
+      padding: 16px 18px; display: flex; justify-content: space-between;
+      align-items: center; gap: 14px;
+    }
+    .chapter-card.is-current { border-color: #1d4ed8; background: #eff6ff; }
+    .chapter-card h3 { font-size: 15.5px; color: #0f172a; margin-bottom: 4px; }
+    .chapter-card p { font-size: 13.5px; color: #475569; line-height: 1.45; }
+    .enter-box {
+      flex-shrink: 0; padding: 9px 14px; border-radius: 8px;
+      background: #1d4ed8; color: #ffffff; font-size: 13px; font-weight: 600;
+      border: none; cursor: pointer; white-space: nowrap;
+    }
+    .enter-box:hover { background: #1e40af; }
+
+    /* Màn 2: 2 thanh mục căn giữa */
+    .hub-wrap {
+      min-height: 320px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 18px; padding: 12px 0;
+    }
+    .hub-bars {
+      width: 100%; max-width: 640px; display: grid;
+      grid-template-columns: 1fr; gap: 14px;
+    }
+    .hub-bar {
+      width: 100%; text-align: left; padding: 22px 24px; border-radius: 12px;
+      border: 2px solid #93c5fd; background: #eff6ff; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .hub-bar:hover { transform: translateY(-2px); border-color: #1d4ed8; background: #dbeafe; }
+    .hub-bar strong { display: block; font-size: 17px; color: #1e3a8a; margin-bottom: 4px; }
+    .hub-bar span { font-size: 13.5px; color: #334155; }
+    .hub-arrow { font-size: 20px; color: #1d4ed8; font-weight: 700; }
+
+    /* Màn 3: Lý thuyết */
+    .theory-block { line-height: 1.65; color: #1e293b; }
+    .theory-block h4 { font-size: 15px; color: #1d4ed8; margin: 14px 0 6px; }
+    .theory-block ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Màn 4: Bộ đề 40 câu */
+    .exam-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .exam-tab {
+      padding: 9px 16px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #f8fafc; font-weight: 600; font-size: 13.5px; cursor: pointer;
+    }
+    .exam-tab.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+
+    .score-banner {
+      display: none; margin-bottom: 16px; padding: 14px 16px; border-radius: 10px;
+      background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; font-weight: 600;
+    }
+    .q-list { display: flex; flex-direction: column; gap: 14px; }
+    .q-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; background: #ffffff; }
+    .q-head { font-weight: 700; font-size: 14.5px; margin-bottom: 10px; }
+    .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .opt {
+      display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+      border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-size: 13.5px;
+    }
+    .opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-feedback { margin-top: 8px; font-size: 13px; color: #334155; display: none; }
+    .submit-bar { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1 id="courseTitle">Học phần 1: Thiết kế Web</h1>
+        <div class="sub" id="breadcrumbText">Danh sách chương (1 cột)</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn hidden" id="btnBackChapters">← Danh sách chương</button>
+        <button type="button" class="btn hidden" id="btnBackHub">2 mục ôn tập</button>
+        <a href="student.html" class="btn">← Trang thí sinh</a>
+      </div>
+    </div>
+
+    <section class="panel" id="viewChapters">
+      <div class="panel-title">Các chương trong học phần (chọn 1 chương để vào ôn tập)</div>
+      <div class="chapter-col" id="chapterCol"></div>
+    </section>
+
+    <section class="panel hidden" id="viewHub">
+      <div class="hub-wrap">
+        <div class="panel-title" id="hubChapterName" style="margin-bottom: 4px; text-align: center;"></div>
+        <div class="hub-bars">
+          <button type="button" class="hub-bar" id="openTheoryBtn">
+            <div>
+              <strong>1. Ôn tập lý thuyết chương</strong>
+              <span>Khái niệm cốt lõi, điểm dễ nhầm lẫn và checklist trước khi vào thi.</span>
+            </div>
+            <span class="hub-arrow">→</span>
+          </button>
+          <button type="button" class="hub-bar" id="openQuizBtn">
+            <div>
+              <strong>2. Ôn tập câu hỏi trước khi vào thi</strong>
+              <span>Bộ đề Đề 1, Đề 2, Đề 3 (40 câu/đề) kèm kiểm tra đáp án và giải thích.</span>
+            </div>
+            <span class="hub-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="viewTheory">
+      <div class="panel-title" id="theoryTitle">Lý thuyết chương</div>
+      <div class="theory-block" id="theoryContent"></div>
+    </section>
+
+    <section class="panel hidden" id="viewQuiz">
+      <div class="panel-title" id="quizTitle">Bộ đề ôn tập (40 câu/đề)</div>
+      <div class="exam-tabs" id="examTabs"></div>
+      <div class="score-banner" id="scoreBanner"></div>
+      <div class="q-list" id="qList"></div>
+      <div class="submit-bar">
+        <button type="button" class="btn btn-primary" id="btnSubmitQuiz">Nộp bài & Chấm điểm</button>
+        <button type="button" class="btn" id="btnResetQuiz">Làm lại đề này</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const COURSES = {
+      'Học phần 1: Thiết kế Web': {
+        chapters: [
+          { name: 'Chương 1: Thẻ HTML cơ bản và cấu trúc trang', summary: 'Cấu trúc tài liệu, thẻ ngữ nghĩa, form, bảng và media.' },
+          { name: 'Chương 2: CSS Grid, Flexbox và màu sắc', summary: 'Bố cục responsive, biến màu, độ tương phản và căn chỉnh.' },
+          { name: 'Chương 3: Tương tác cơ bản với JavaScript', summary: 'DOM, sự kiện, storage và kiểm soát trạng thái giao diện.' }
+        ],
+        seeds: [
+          { q: 'Thẻ HTML nào chứa nội dung hiển thị chính trên trang?', opts: ['<head>', '<body>', '<meta>', '<script>'], ans: 1, exp: 'Nội dung hiển thị cho người dùng nằm trong <body>.' },
+          { q: 'Thuộc tính CSS nào tối ưu cho bố cục 1 chiều linh hoạt?', opts: ['display: grid', 'display: flex', 'position: fixed', 'float: left'], ans: 1, exp: 'Flexbox chuyên cho bố cục 1 chiều (hàng hoặc cột).' },
+          { q: 'Cơ chế lưu trữ nào giữ dữ liệu sau khi đóng tab theo origin?', opts: ['sessionStorage', 'localStorage', 'Biến tạm', 'URL hash'], ans: 1, exp: 'localStorage tồn tại bền vững trên trình duyệt.' },
+          { q: 'Giá trị box-sizing nào tính cả padding và border trong width?', opts: ['content-box', 'border-box', 'padding-box', 'margin-box'], ans: 1, exp: 'border-box giúp kiểm soát kích thước khung dễ hơn.' }
+        ]
+      },
+      'Học phần 2: Mạng máy tính': {
+        chapters: [
+          { name: 'Chương 1: Tổng quan mạng và mô hình phân lớp', summary: 'OSI, TCP/IP, đóng gói dữ liệu và môi trường truyền.' },
+          { name: 'Chương 2: Địa chỉ IP và định tuyến cơ bản', summary: 'IPv4, subnetting/CIDR, ARP, NAT và bảng định tuyến.' },
+          { name: 'Chương 3: Giao thức truyền tải và ứng dụng', summary: 'TCP vs UDP, bắt tay 3 bước, DNS, HTTP/HTTPS và DHCP.' }
+        ],
+        seeds: [
+          { q: 'Giao thức nào đảm bảo truyền tin cậy và đúng thứ tự?', opts: ['UDP', 'TCP', 'ICMP', 'ARP'], ans: 1, exp: 'TCP có ACK, truyền lại và kiểm soát luồng.' },
+          { q: 'Tầng OSI nào chịu trách nhiệm định tuyến gói tin?', opts: ['Data Link', 'Network', 'Transport', 'Session'], ans: 1, exp: 'Tầng Network (tầng 3) xử lý địa chỉ logic và định tuyến.' },
+          { q: 'Giao thức nào ánh xạ địa chỉ IPv4 sang địa chỉ MAC?', opts: ['DNS', 'DHCP', 'ARP', 'SNMP'], ans: 2, exp: 'ARP phân giải địa chỉ vật lý trong mạng LAN.' },
+          { q: 'Khối mạng /26 có tổng cộng bao nhiêu địa chỉ IP?', opts: ['32', '64', '128', '256'], ans: 1, exp: '2^(32-26) = 64 địa chỉ.' }
+        ]
+      },
+      'Học phần 3: Cơ sở dữ liệu': {
+        chapters: [
+          { name: 'Chương 1: Mô hình dữ liệu và ER', summary: 'Thực thể, thuộc tính, khóa chính/ngoại và bản số quan hệ.' },
+          { name: 'Chương 2: Chuẩn hóa và đại số quan hệ', summary: '1NF, 2NF, 3NF, phụ thuộc hàm và phép toán tập hợp.' },
+          { name: 'Chương 3: Ngôn ngữ SQL và giao dịch', summary: 'SELECT, JOIN, GROUP BY, INDEX và ACID.' }
+        ],
+        seeds: [
+          { q: 'Ràng buộc nào vừa duy nhất vừa không cho phép NULL?', opts: ['FOREIGN KEY', 'PRIMARY KEY', 'CHECK', 'UNIQUE'], ans: 1, exp: 'Khóa chính không trùng và không rỗng.' },
+          { q: 'Mệnh đề nào lọc nhóm sau khi đã dùng GROUP BY?', opts: ['WHERE', 'HAVING', 'ORDER BY', 'FROM'], ans: 1, exp: 'HAVING lọc trên kết quả tổng hợp của nhóm.' },
+          { q: 'Chuẩn 3NF loại bỏ loại phụ thuộc nào sau 2NF?', opts: ['Phụ thuộc bắc cầu', 'Khóa ngoại', 'Chỉ mục', 'View'], ans: 0, exp: '3NF loại bỏ phụ thuộc bắc cầu vào khóa chính.' },
+          { q: 'Chữ I trong ACID đại diện cho tính chất nào?', opts: ['Index', 'Isolation', 'Integrity', 'Import'], ans: 1, exp: 'Isolation đảm bảo giao dịch độc lập nhau.' }
+        ]
+      }
+    };
+
+    function readStoredCourse() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('ct_chapter_summary') || 'null');
+        if (!raw || typeof raw !== 'object') return null;
+        return raw;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const stored = readStoredCourse();
+    const courseTitle = (stored && COURSES[stored.courseTitle]) ? stored.courseTitle : 'Học phần 1: Thiết kế Web';
+    const courseConfig = COURSES[courseTitle];
+    const chapters = (stored && Array.isArray(stored.lessons) && stored.lessons.length)
+      ? stored.lessons
+      : courseConfig.chapters;
+
+    let currentChapter = (stored && stored.activeLesson && stored.activeLesson.name)
+      ? stored.activeLesson
+      : chapters[0];
+
+    let currentExamIdx = 0;
+    let currentView = 'chapters';
+    const answers = {};
+    const graded = {};
+
+    const viewEls = {
+      chapters: document.getElementById('viewChapters'),
+      hub: document.getElementById('viewHub'),
+      theory: document.getElementById('viewTheory'),
+      quiz: document.getElementById('viewQuiz')
+    };
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, function (ch) {
+        if (ch === '&') return '&' + 'amp;';
+        if (ch === '<') return '&' + 'lt;';
+        if (ch === '>') return '&' + 'gt;';
+        if (ch === '"') return '&' + 'quot;';
+        return '&' + '#39;';
+      });
+    }
+
+    function setView(name) {
+      currentView = name;
+      Object.keys(viewEls).forEach(function (k) {
+        viewEls[k].classList.toggle('hidden', k !== name);
+      });
+      document.getElementById('btnBackChapters').classList.toggle('hidden', name === 'chapters');
+      document.getElementById('btnBackHub').classList.toggle('hidden', name !== 'theory' && name !== 'quiz');
+
+      const sub = document.getElementById('breadcrumbText');
+      if (name === 'chapters') sub.textContent = 'Danh sách chương (1 cột)';
+      if (name === 'hub') sub.textContent = currentChapter.name + ' → Chọn mục ôn tập';
+      if (name === 'theory') sub.textContent = currentChapter.name + ' → Ôn tập lý thuyết';
+      if (name === 'quiz') sub.textContent = currentChapter.name + ' → Bộ đề trắc nghiệm (40 câu/đề)';
+    }
+
+    function renderChapters() {
+      const col = document.getElementById('chapterCol');
+      col.innerHTML = '';
+
+      chapters.forEach(function (ch, idx) {
+        const card = document.createElement('div');
+        const isCurrent = currentChapter && ch.name === currentChapter.name;
+        card.className = 'chapter-card' + (isCurrent ? ' is-current' : '');
+
+        const info = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.textContent = ch.name || ('Chương ' + (idx + 1));
+        const p = document.createElement('p');
+        p.textContent = ch.summary || 'Nội dung tóm tắt chương.';
+        info.appendChild(h3);
+        info.appendChild(p);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'enter-box';
+        btn.textContent = 'Vào chương ' + (idx + 1) + ' →';
+        btn.onclick = function () {
+          currentChapter = ch;
+          document.getElementById('hubChapterName').textContent = h3.textContent;
+          renderChapters();
+          setView('hub');
+        };
+
+        card.appendChild(info);
+        card.appendChild(btn);
+        col.appendChild(card);
+      });
+    }
+
+    function renderTheory() {
+      document.getElementById('theoryTitle').textContent = 'Lý thuyết — ' + currentChapter.name;
+      document.getElementById('theoryContent').innerHTML =
+        '<p><strong>Tóm tắt cốt lõi:</strong> ' + esc(currentChapter.summary || '') + '</p>' +
+        '<h4>Điểm cần nắm chắc trước khi vào thi</h4>' +
+        '<ul>' +
+        '<li>Phân biệt khái niệm định nghĩa với trường hợp áp dụng thực tế trong đề bài.</li>' +
+        '<li>Kiểm tra điều kiện biên, ngoại lệ và thứ tự thực thi.</li>' +
+        '<li>Ghi nhớ các từ khóa trọng tâm thường gặp trong câu hỏi trắc nghiệm 4 lựa chọn.</li>' +
+        '</ul>' +
+        '<h4>Checklist tự ôn nhanh</h4>' +
+        '<ul>' +
+        '<li>Tự trình bày lại nội dung chương trong 2 phút không nhìn tài liệu.</li>' +
+        '<li>Hoàn thành tối thiểu 1 bộ đề 40 câu và rà soát toàn bộ câu sai.</li>' +
+        '</ul>';
+    }
+
+    function buildExam(examIdx) {
+      const seeds = courseConfig.seeds;
+      const items = [];
+      for (let i = 0; i < 40; i++) {
+        const base = seeds[(i + examIdx) % seeds.length];
+        const ans = (base.ans + examIdx) % 4;
+        const opts = base.opts.map(function (_, idx) {
+          return base.opts[(idx - examIdx + 400) % 4];
+        });
+        items.push({
+          q: 'Câu ' + (i + 1) + ' (Đề ' + (examIdx + 1) + '): ' + base.q,
+          opts: opts,
+          ans: ans,
+          exp: base.exp
+        });
+      }
+      return items;
+    }
+
+    function renderExamTabs() {
+      const wrap = document.getElementById('examTabs');
+      wrap.innerHTML = '';
+      [0, 1, 2].forEach(function (idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'exam-tab' + (idx === currentExamIdx ? ' active' : '');
+        btn.textContent = 'Đề ' + (idx + 1) + ' (40 câu)';
+        btn.onclick = function () {
+          currentExamIdx = idx;
+          renderExamTabs();
+          renderQuestions();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      const prefix = currentChapter.name + '__' + currentExamIdx;
+      const items = buildExam(currentExamIdx);
+      const qList = document.getElementById('qList');
+      const banner = document.getElementById('scoreBanner');
+      const isGraded = Boolean(graded[prefix]);
+      const labels = ['A', 'B', 'C', 'D'];
+
+      qList.innerHTML = '';
+      let correctCount = 0;
+
+      items.forEach(function (item, qIdx) {
+        const key = prefix + '-' + qIdx;
+        const picked = answers[key];
+        if (picked === item.ans) correctCount++;
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        const head = document.createElement('div');
+        head.className = 'q-head';
+        head.textContent = item.q;
+        card.appendChild(head);
+
+        const optsBox = document.createElement('div');
+        optsBox.className = 'opts';
+
+        item.opts.forEach(function (text, oIdx) {
+          const label = document.createElement('label');
+          label.className = 'opt';
+          if (picked !== undefined || isGraded) {
+            if (oIdx === item.ans) label.classList.add('correct');
+            else if (oIdx === picked && picked !== item.ans) label.classList.add('wrong');
+          }
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = 'q_' + currentExamIdx + '_' + qIdx;
+          radio.checked = picked === oIdx;
+
+          const span = document.createElement('span');
+          span.innerHTML = '<strong>' + labels[oIdx] + '.</strong> ' + esc(text);
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          label.onclick = function () {
+            answers[key] = oIdx;
+            renderQuestions();
+          };
+          optsBox.appendChild(label);
+        });
+
+        card.appendChild(optsBox);
+
+        const fb = document.createElement('div');
+        fb.className = 'q-feedback';
+        fb.style.display = (picked !== undefined || isGraded) ? 'block' : 'none';
+        fb.innerHTML = 'Đáp án đúng: <strong>' + labels[item.ans] + '</strong> — ' + esc(item.exp);
+        card.appendChild(fb);
+
+        qList.appendChild(card);
+      });
+
+      if (isGraded) {
+        const score10 = ((correctCount / 40) * 10).toFixed(2);
+        banner.style.display = 'block';
+        banner.textContent = 'Kết quả Đề ' + (currentExamIdx + 1) + ': ' + correctCount + '/40 câu đúng (' + score10 + '/10 điểm).';
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    document.getElementById('courseTitle').textContent = courseTitle;
+    document.getElementById('btnBackChapters').onclick = function () { setView('chapters'); };
+    document.getElementById('btnBackHub').onclick = function () { setView('hub'); };
+    document.getElementById('openTheoryBtn').onclick = function () { renderTheory(); setView('theory'); };
+    document.getElementById('openQuizBtn').onclick = function () {
+      renderExamTabs();
+      renderQuestions();
+      setView('quiz');
+    };
+
+    document.getElementById('btnSubmitQuiz').onclick = function () {
+      const prefix = currentChapter.name + '__' + currentExamIdx;
+      graded[prefix] = true;
+      renderQuestions();
+      document.getElementById('scoreBanner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    document.getElementById('btnResetQuiz').onclick = function () {
+      const prefix = currentChapter.name + '__' + currentExamIdx;
+      delete graded[prefix];
+      for (let i = 0; i < 40; i++) delete answers[prefix + '-' + i];
+      renderQuestions();
+    };
+
+    renderChapters();
+    setView('chapters');
+  </script>
+</body>
+</html>

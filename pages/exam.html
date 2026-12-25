@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Làm bài thi - C&T Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .top-left h1 {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    .top-left p {
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .countdown-box {
+      background-color: #ffffff;
+      color: #b91c1c;
+      font-weight: bold;
+      font-size: 17px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 2px solid #fecaca;
+    }
+
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 8px;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* 2 BIỂU TƯỢNG GÓC PHẢI TRÊN CÙNG */
+    .icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .top-icon-btn {
+      position: relative;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .top-icon-btn:hover,
+    .top-icon-btn.active {
+      background-color: #ffffff;
+      color: #1d4ed8;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* DROPDOWN THÔNG BÁO */
+    .notif-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      z-index: 900;
+      display: none;
+    }
+
+    .notif-dropdown.open {
+      display: block;
+    }
+
+    .notif-head {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .notif-head-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .notif-list {
+      max-height: 350px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      background-color: #ffffff;
+      text-align: left;
+      width: 100%;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+    }
+
+    .notif-item.unread {
+      background-color: #eff6ff;
+    }
+
+    .notif-item:hover {
+      background-color: #f1f5f9;
+    }
+
+    .notif-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-text {
+      font-size: 13px;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .notif-sub {
+      font-size: 12px;
+      color: #2563eb;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-time {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .notif-empty {
+      padding: 20px;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    /* MODAL TÀI KHOẢN / CHI TIẾT THÔNG BÁO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(660px, 100%);
+      max-height: 90vh;
+      background-color: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-top {
+      padding: 14px 18px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-top h3 {
+      font-size: 17px;
+      color: #0f172a;
+    }
+
+    .modal-tabs {
+      display: flex;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 18px;
+      background-color: #ffffff;
+      gap: 16px;
+    }
+
+    .modal-tab-btn {
+      padding: 11px 4px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-size: 14px;
+      font-weight: bold;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .modal-tab-btn.active {
+      color: #1d4ed8;
+      border-bottom-color: #1d4ed8;
+    }
+
+    .modal-content {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    .form-group input {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .form-row-inline {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .avatar-preview {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .form-msg {
+      font-size: 13px;
+      font-weight: bold;
+      color: #15803d;
+      min-height: 18px;
+    }
+
+    .form-msg.err {
+      color: #b91c1c;
+    }
+
+    .btn-light {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-light:hover {
+      background-color: #f1f5f9;
+    }
+
+    /* CÁC KHỐI GỐC */
+    .rules-box {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .rules-box h2 {
+      font-size: 20px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .rules-box .sub {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .rules-list {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px 16px 16px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .agree-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+
+    .btn:disabled {
+      background-color: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 18px;
+      background-color: #16a34a;
+      font-size: 15px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: #15803d;
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .exam-fieldset {
+      border: none;
+      min-width: 0;
+    }
+
+    .exam-fieldset:disabled {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .lock-banner {
+      background-color: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .scroll-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      font-weight: bold;
+      color: #1d4ed8;
+    }
+
+    .questions-scroll-list {
+      max-height: 72vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background-color: #f8fafc;
+      scroll-margin-top: 10px;
+    }
+
+    .question-card.answered-card {
+      border-color: #93c5fd;
+    }
+
+    .question-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background-color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+    }
+
+    .option-item input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .camera-card h2,
+    .palette-card h2 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .camera-box {
+      width: 100%;
+      height: 185px;
+      background-color: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .camera-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cam-status {
+      font-size: 12.5px;
+      color: #15803d;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .cam-status.blocked {
+      color: #b91c1c;
+    }
+
+    .ai-live-tracker {
+      font-size: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 7px 10px;
+      color: #334155;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .violation-alert {
+      font-size: 12.5px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-weight: bold;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .sim-btn {
+      padding: 5px 8px;
+      font-size: 11.5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .sim-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .palette-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12.5px;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sample-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .sample-box.done {
+      background-color: #2563eb;
+    }
+
+    .sample-box.empty {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    .q-grid-40 {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 7px;
+    }
+
+    .q-btn {
+      height: 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .q-btn.answered {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    dialog.proctor-dialog {
+      margin: auto;
+      width: 100%;
+      max-width: 460px;
+      border: 2px solid #dc2626;
+      border-radius: 14px;
+      padding: 24px;
+      background-color: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    }
+
+    dialog.proctor-dialog::backdrop {
+      background-color: rgba(15, 23, 42, 0.65);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #fef2f2;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: #991b1b;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+
+    .modal-countdown {
+      font-size: 14px;
+      font-weight: bold;
+      color: #b91c1c;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 920px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+      .right-col {
+        position: static;
+      }
+      .questions-scroll-list {
+        max-height: none;
+        overflow-y: visible;
+      }
+      .q-grid-40 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="top-left">
+        <h1 id="examTitle">Bài kiểm tra đang mở - Lập trình C / C++ (40 câu)</h1>
+        <p id="candidateInfo">Thí sinh: Trần Thị Chinh - 25071162</p>
+      </div>
+
+      <div class="top-right">
+        <div class="countdown-box" id="timerDisplay">40:00</div>
+
+        <div class="icon-actions">
+          <button type="button" class="top-icon-btn" id="bellBtn" aria-label="Thông báo" onclick="toggleNotifDropdown(event)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="bell-badge" id="bellBadge">0</span>
+          </button>
+
+          <button type="button" class="top-icon-btn" id="accountBtn" aria-label="Cập nhật tài khoản" onclick="openAccountModal('profile')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="notif-dropdown" id="notifDropdown" onclick="event.stopPropagation()">
+            <div class="notif-head">
+              <span>Thông báo</span>
+              <button type="button" class="notif-head-btn" onclick="markAllNotifsRead()">Đọc tất cả</button>
+            </div>
+            <div class="notif-list" id="notifDropdownList"></div>
+          </div>
+        </div>
+
+        <a href="student.html" class="back-link">Quay lại</a>
+      </div>
+    </div>
+
+    <section id="rulesSection" class="rules-box">
+      <h2 style="text-align:center;">NỘI QUY PHÒNG THI</h2>
+      <p class="sub">Vui lòng đọc kỹ danh sách nội quy bên dưới và tích chọn đồng ý trước khi bắt đầu làm bài.</p>
+
+      <ul class="rules-list">
+        <li>1. Quay mặt đi hướng khác liên tục quá 15 giây hoặc có gương mặt thứ 2 liên tục quá 10 giây sẽ gửi bảng cảnh cáo; thí sinh bấm "Đã hiểu" để tiếp tục làm bài.</li>
+        <li>2. Cảnh cáo lần 1 và lần 2 thí sinh vẫn làm bài tiếp; từ cảnh cáo lần 3 hệ thống khóa bài và tự động nộp.</li>
+        <li>3. Phát hiện sử dụng điện thoại sẽ khóa bài, hiện bảng thông báo khoảng 5 giây rồi chuyển hướng nộp bài.</li>
+        <li>4. Camera giám sát phải bật và được cấp quyền để mở khóa thao tác làm bài.</li>
+        <li>5. Hết giờ đếm ngược hoặc khi nộp bài, hệ thống chuyển sang trang kết quả riêng.</li>
+      </ul>
+
+      <label class="agree-row" for="agreeRulesCheck">
+        <input type="checkbox" id="agreeRulesCheck" onchange="toggleStartBtn()" />
+        <span>Tôi đã đọc, hiểu rõ và đồng ý với toàn bộ nội quy phòng thi.</span>
+      </label>
+
+      <button type="button" id="startExamBtn" class="btn" disabled onclick="startExamSession()">
+        Đồng ý & Bắt đầu làm bài
+      </button>
+    </section>
+
+    <section id="examSection" class="hidden">
+      <div id="lockBanner" class="lock-banner hidden">
+        <span id="lockBannerText">Bài thi đang bị khóa vì chưa bật camera giám sát.</span>
+        <button type="button" class="btn" onclick="activateCameraAndUnlockExam()">Bật camera để mở khóa</button>
+      </div>
+
+      <div class="exam-layout">
+        <fieldset id="examFieldset" class="exam-fieldset" disabled>
+          <div class="panel">
+            <div class="scroll-summary">
+              <span>Danh sách câu hỏi (cuộn xuống để làm bài)</span>
+              <span id="answeredCountText">Đã làm: 0 / 40 câu</span>
+            </div>
+
+            <div class="questions-scroll-list" id="questionsScrollList"></div>
+
+            <button type="button" id="submitBtn" class="btn btn-submit" onclick="finishAndGoResult(false, '')">
+              Nộp bài
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="right-col">
+          <div class="panel camera-card">
+            <h2>Camera giám sát</h2>
+            <div class="camera-box">
+              <video id="examVideo" autoplay playsinline muted></video>
+            </div>
+            <div id="camLiveStatus" class="cam-status blocked">Đang chờ bật camera...</div>
+            <div id="aiLiveTracker" class="ai-live-tracker">
+              AI theo dõi: Quay mặt lệch: 0s/15s | Mặt thứ 2: 0s/10s | Model: Đang khởi tạo...
+            </div>
+            <div id="violationBox" class="violation-alert">
+              Cảnh cáo: 0 / 3 lần (Quay mặt hướng khác quá 15s: 0 | Mặt thứ 2 xuất hiện quá 10s: 0)
+            </div>
+
+            <div class="sim-controls">
+              <button type="button" class="sim-btn" onclick="issueWarning('Quay mặt đi hướng khác quá 15 giây')">
+                + Cảnh cáo (Quay mặt >15s)
+              </button>
+              <button type="button" class="sim-btn" onclick="issueWarning('Gương mặt thứ 2 xuất hiện quá 10 giây')">
+                + Cảnh cáo (Mặt thứ 2 >10s)
+              </button>
+              <button type="button" class="sim-btn" onclick="triggerPhoneAutoSubmit('Phát hiện sử dụng điện thoại trong khung hình')">
+                + Điện thoại (Thông báo 5s -> Nộp bài tự động)
+              </button>
+            </div>
+          </div>
+
+          <div class="panel palette-card">
+            <h2>Tổng số câu hỏi (40 câu)</h2>
+            <div class="palette-legend">
+              <span class="legend-item"><i class="sample-box done"></i> Đã làm</span>
+              <span class="legend-item"><i class="sample-box empty"></i> Chưa làm</span>
+            </div>
+            <div class="q-grid-40" id="questionGrid40"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL CẬP NHẬT TÀI KHOẢN -->
+  <div class="modal-backdrop" id="accountModal" onclick="if(event.target===this)closeAccountModal()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Thông tin tài khoản thí sinh</h3>
+        <button type="button" class="btn-light" onclick="closeAccountModal()">Đóng</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" id="tabProfileBtn" onclick="switchAccountTab('profile')">Hồ sơ</button>
+        <button type="button" class="modal-tab-btn" id="tabPasswordBtn" onclick="switchAccountTab('password')">Mật khẩu</button>
+      </div>
+
+      <div class="modal-content" id="accountProfilePane">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="avatar-preview" id="profileAvatarPreview">CT</div>
+          <div class="form-group" style="flex:1;">
+            <label for="accAvatarFile">Ảnh đại diện mới</label>
+            <input type="file" id="accAvatarFile" accept="image/*" onchange="handleAvatarChange(event)" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="accFullName">Họ và tên</label>
+          <input type="text" id="accFullName" />
+        </div>
+        <div class="form-group">
+          <label for="accCode">Mã sinh viên</label>
+          <input type="text" id="accCode" />
+        </div>
+        <div class="form-group">
+          <label for="accEmail">Địa chỉ email</label>
+          <input type="email" id="accEmail" />
+        </div>
+        <div class="form-group">
+          <label>Giới tính</label>
+          <div class="form-row-inline">
+            <label><input type="radio" name="accGender" value="Nam" /> Nam</label>
+            <label><input type="radio" name="accGender" value="Nữ" /> Nữ</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="accDob">Ngày sinh</label>
+          <input type="date" id="accDob" />
+        </div>
+        <div class="form-msg" id="profileMsg"></div>
+        <div><button type="button" class="btn" onclick="saveAccountProfile()">Cập nhật hồ sơ</button></div>
+      </div>
+
+      <div class="modal-content hidden" id="accountPasswordPane">
+        <div class="form-group">
+          <label for="pwdCurrent">Mật khẩu hiện tại</label>
+          <input type="password" id="pwdCurrent" />
+        </div>
+        <div class="form-group">
+          <label for="pwdNew">Mật khẩu mới</label>
+          <input type="password" id="pwdNew" />
+        </div>
+        <div class="form-group">
+          <label for="pwdConfirm">Xác nhận mật khẩu mới</label>
+          <input type="password" id="pwdConfirm" />
+        </div>
+        <div class="form-msg" id="pwdMsg"></div>
+        <div><button type="button" class="btn" onclick="saveAccountPassword()">Đổi mật khẩu</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM CHI TIẾT THÔNG BÁO -->
+  <div class="modal-backdrop" id="notifDetailModal" onclick="if(event.target===this)closeNotifDetailModal()">
+    <div class="modal-card" style="width:min(540px,100%);">
+      <div class="modal-top">
+        <h3 id="notifDetailTitle">Chi tiết thông báo</h3>
+        <button type="button" class="btn-light" onclick="closeNotifDetailModal()">Đóng</button>
+      </div>
+      <div class="modal-content" id="notifDetailBody"></div>
+    </div>
+  </div>
+
+  <dialog id="warningDialog" class="proctor-dialog">
+    <div class="modal-badge" id="warningBadge">CẢNH CÁO VI PHẠM</div>
+    <div class="modal-title" id="warningModalTitle">Phát hiện vi phạm quy chế thi</div>
+    <p class="modal-desc" id="warningModalDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="acknowledgeWarningBtn" onclick="acknowledgeWarningAndResume()">
+        Đã hiểu
+      </button>
+    </div>
+  </dialog>
+
+  <dialog id="autoSubmitDialog" class="proctor-dialog">
+    <div class="modal-badge">BÀI THI ĐÃ BỊ KHOÁ</div>
+    <div class="modal-title" id="autoSubmitModalTitle">Phát hiện vi phạm nghiêm trọng — Tự động nộp bài</div>
+    <p class="modal-desc" id="autoSubmitModalDesc"></p>
+    <div class="modal-countdown" id="redirectCountdownText">
+      Hệ thống sẽ chuyển sang trang nộp bài sau 5 giây...
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.16.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+
+  <script type="module">
+    import { FilesetResolver, FaceLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+
+    let faceLandmarker = null;
+    let cocoModel = null;
+    let aiLoopTimer = null;
+    let lookAwaySec = 0;
+    let secondFaceSec = 0;
+    let isDetectingFrame = false;
+
+    function updateTrackerLabel(modelNote) {
+      const el = document.getElementById('aiLiveTracker');
+      if (!el) return;
+      el.textContent =
+        'AI theo dõi: Quay mặt lệch: ' + lookAwaySec + 's/15s | ' +
+        'Mặt thứ 2: ' + secondFaceSec + 's/10s | ' +
+        (modelNote || 'Đang giám sát');
+    }
+
+    async function initProctorModels() {
+      let mpReady = false;
+      let tfReady = false;
+
+      try {
+        const vision = await FilesetResolver.forVisionTasks(
+          'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+        );
+        faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+          baseOptions: {
+            modelAssetPath:
+              'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+            delegate: 'GPU'
+          },
+          runningMode: 'VIDEO',
+          numFaces: 3
+        });
+        mpReady = Boolean(faceLandmarker);
+      } catch (e) {
+        faceLandmarker = null;
+      }
+
+      try {
+        if (window.cocoSsd) {
+          cocoModel = await window.cocoSsd.load();
+          tfReady = Boolean(cocoModel);
+        }
+      } catch (e) {
+        cocoModel = null;
+      }
+
+      updateTrackerLabel(
+        'Face: ' + (mpReady ? 'Sẵn sàng' : 'Chưa tải được') +
+        ' | Phone: ' + (tfReady ? 'Sẵn sàng' : 'Chưa tải được')
+      );
+    }
+
+    function isFaceLookingAway(landmarks) {
+      if (!landmarks || landmarks.length < 264) return true;
+      const nose = landmarks[1];
+      const leftEye = landmarks[33];
+      const rightEye = landmarks[263];
+      const eyeMidX = (leftEye.x + rightEye.x) / 2;
+      const eyeMidY = (leftEye.y + rightEye.y) / 2;
+      const eyeDist = Math.max(0.04, Math.hypot(rightEye.x - leftEye.x, rightEye.y - leftEye.y));
+      return Math.abs(nose.x - eyeMidX) / eyeDist > 0.45 || Math.abs(nose.y - eyeMidY) / eyeDist > 0.65;
+    }
+
+    async function analyzeCameraTick() {
+      if (isDetectingFrame) return;
+      const st = window.__examState;
+      if (!st || st.submitted || !st.cameraUnlocked || st.modalPaused) return;
+
+      const videoEl = document.getElementById('examVideo');
+      if (!videoEl || videoEl.readyState < 2 || videoEl.videoWidth === 0) return;
+
+      isDetectingFrame = true;
+      try {
+        if (cocoModel) {
+          const predictions = await cocoModel.detect(videoEl);
+          const phoneHit = predictions.find(function (p) {
+            return p.class === 'cell phone' && p.score >= 0.5;
+          });
+          if (phoneHit) {
+            lookAwaySec = 0;
+            secondFaceSec = 0;
+            updateTrackerLabel('Phát hiện điện thoại (' + Math.round(phoneHit.score * 100) + '%)');
+            window.triggerPhoneAutoSubmit('Camera AI phát hiện điện thoại trong khung hình.');
+            return;
+          }
+        }
+
+        if (faceLandmarker) {
+          const res = faceLandmarker.detectForVideo(videoEl, performance.now());
+          const faces = (res && res.faceLandmarks) || [];
+
+          if (faces.length >= 2) {
+            secondFaceSec += 1;
+            if (secondFaceSec > 10) {
+              secondFaceSec = 0;
+              window.issueWarning('Gương mặt thứ 2 xuất hiện quá 10 giây');
+              return;
+            }
+          } else {
+            secondFaceSec = 0;
+          }
+
+          const lookingAway = faces.length === 0 || isFaceLookingAway(faces[0]);
+          if (lookingAway) {
+            lookAwaySec += 1;
+            if (lookAwaySec > 15) {
+              lookAwaySec = 0;
+              window.issueWarning('Quay mặt đi hướng khác quá 15 giây');
+              return;
+            }
+          } else {
+            lookAwaySec = 0;
+          }
+        }
+
+        updateTrackerLabel('Đang giám sát trực tiếp');
+      } catch (e) {
+        updateTrackerLabel('Đang thử lại khung hình...');
+      } finally {
+        isDetectingFrame = false;
+      }
+    }
+
+    window.startAIProctoringLoop = function () {
+      lookAwaySec = 0;
+      secondFaceSec = 0;
+      initProctorModels();
+      if (aiLoopTimer) clearInterval(aiLoopTimer);
+      aiLoopTimer = setInterval(analyzeCameraTick, 1000);
+    };
+
+    window.stopAIProctoringLoop = function () {
+      if (aiLoopTimer) {
+        clearInterval(aiLoopTimer);
+        aiLoopTimer = null;
+      }
+    };
+
+    window.resetAICountersAfterAck = function () {
+      lookAwaySec = 0;
+      secondFaceSec = 0;
+      updateTrackerLabel('Đã xác nhận cảnh cáo — tiếp tục giám sát');
+    };
+  </script>
+
+  <script>
+    const TOTAL_QUESTIONS = 40;
+    const EXAM_SECONDS = 40 * 60;
+    const MAX_WARNINGS_BEFORE_AUTO_SUBMIT = 3;
+    const REDIRECT_DELAY_SECONDS = 5;
+
+    const NOTIF_STORAGE_KEY = 'ct_announcements_v1';
+    const LEGACY_NOTI_KEY = 'ct_academy_notifications';
+    const READ_NOTIF_KEY = 'ct_student_read_notifs_v1';
+    const PROFILE_STORAGE_KEY = 'ct_student_profile_v1';
+
+    const questions = [];
+    for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+      questions.push({
+        index: i - 1,
+        number: i,
+        text: 'Câu ' + i + '. Nội dung câu hỏi trắc nghiệm số ' + i + ' của bài thi. Hãy tích chọn một đáp án:',
+        options: [
+          { value: 'A', label: 'A. Lựa chọn A cho câu ' + i },
+          { value: 'B', label: 'B. Lựa chọn B cho câu ' + i },
+          { value: 'C', label: 'C. Lựa chọn C cho câu ' + i },
+          { value: 'D', label: 'D. Lựa chọn D cho câu ' + i }
+        ],
+        correct: 'A'
+      });
+    }
+
+    const answers = Array(TOTAL_QUESTIONS).fill(null);
+    let remainingSec = EXAM_SECONDS;
+    let countdownTimer = null;
+    let redirectTimer = null;
+    let submitted = false;
+    let isAutoSubmitting = false;
+    let cameraUnlocked = false;
+    let modalPaused = false;
+    let activeStream = null;
+    let tempAvatarData = '';
+
+    let warningCount = 0;
+    let lookAwayWarnings = 0;
+    let secondFaceWarnings = 0;
+    const violationLogs = [];
+
+    window.__examState = { submitted: false, cameraUnlocked: false, modalPaused: false };
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function syncExamState() {
+      window.__examState.submitted = submitted;
+      window.__examState.cameraUnlocked = cameraUnlocked;
+      window.__examState.modalPaused = modalPaused;
+    }
+
+    /* THÔNG BÁO & TÀI KHOẢN ĐỒNG BỘ */
+    function getStudentProfile() {
+      let defaultCode = '25071162';
+      try {
+        const s = JSON.parse(localStorage.getItem('ct_academy_session') || 'null');
+        if (s && s.user && s.user.trim().length >= 4) defaultCode = s.user.trim();
+      } catch (e) {}
+
+      const fallback = {
+        fullName: 'Trần Thị Chinh',
+        code: defaultCode,
+        group: '',
+        email: 'sv' + defaultCode + '@vnu.edu.vn',
+        gender: 'Nữ',
+        dob: '2007-11-25',
+        avatar: '',
+        password: ''
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') return Object.assign({}, fallback, saved);
+      } catch (e) {}
+      return fallback;
+    }
+
+    function getStudentGroups(profile) {
+      const groups = [];
+      const pushGroup = function (val) {
+        const g = String(val || '').trim().toLowerCase();
+        if (g && groups.indexOf(g) === -1) groups.push(g);
+      };
+      pushGroup(profile && profile.group);
+      ['ct_users_v1', 'ct_students_v1', 'ct_exam_records_v1'].forEach(function (key) {
+        try {
+          const list = JSON.parse(localStorage.getItem(key) || '[]');
+          if (!Array.isArray(list)) return;
+          list.forEach(function (item) {
+            const code = String(item.studentCode || item.code || item.username || item.id || '').trim().toLowerCase();
+            if (code && code === String(profile.code || '').trim().toLowerCase()) {
+              pushGroup(item.group || item.classGroup);
+            }
+          });
+        } catch (e) {}
+      });
+      return groups;
+    }
+
+    function renderCandidateHeader() {
+      const p = getStudentProfile();
+      document.getElementById('candidateInfo').textContent = 'Thí sinh: ' + p.fullName + ' - ' + p.code;
+      const preview = document.getElementById('profileAvatarPreview');
+      const initials = (p.fullName || 'CT').split(' ').slice(-2).map(function (w) { return w[0] || ''; }).join('').toUpperCase() || 'CT';
+      if (p.avatar) {
+        preview.innerHTML = '<img src="' + esc(p.avatar) + '" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />';
+      } else {
+        preview.textContent = initials;
+      }
+    }
+
+    function getReadIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(READ_NOTIF_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function saveReadIds(arr) {
+      try { localStorage.setItem(READ_NOTIF_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function normalizeNotif(item) {
+      const target = String(item.target || '').trim();
+      const codeMatch = target.match(/\(([^)]+)\)\s*$/);
+      let targetType = String(item.targetType || '').toUpperCase();
+      let targetGroup = String(item.targetGroup || '').trim();
+      let targetStudentCode = String(item.targetStudentCode || item.targetId || '').trim();
+
+      if (!targetType) {
+        if (targetStudentCode && targetStudentCode.toUpperCase() !== 'ALL' && !/^nhóm\s*\d+/i.test(targetStudentCode)) {
+          targetType = 'STUDENT';
+        } else if (codeMatch) {
+          targetType = 'STUDENT';
+          targetStudentCode = codeMatch[1].trim();
+        } else if (/^nhóm\s*\d+/i.test(target)) {
+          targetType = 'GROUP';
+          targetGroup = target;
+        } else {
+          targetType = 'ALL';
+        }
+      }
+
+      return Object.assign({}, item, {
+        targetType: targetType,
+        targetGroup: targetGroup,
+        targetStudentCode: targetStudentCode,
+        readBy: Array.isArray(item.readBy) ? item.readBy : [],
+        time: item.time || item.createdAt || ''
+      });
+    }
+
+    function isNotifForCurrentStudent(notif, profile) {
+      const code = String(profile.code || '').trim().toLowerCase();
+      const groups = getStudentGroups(profile);
+
+      if (notif.targetType === 'STUDENT') {
+        return Boolean(code) && notif.targetStudentCode.toLowerCase() === code;
+      }
+      if (notif.targetType === 'GROUP') {
+        return groups.indexOf(notif.targetGroup.toLowerCase()) !== -1;
+      }
+      return true;
+    }
+
+    function getNotifications() {
+      const profile = getStudentProfile();
+      let raw = [];
+      try {
+        const arr = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY) || '[]');
+        if (Array.isArray(arr) && arr.length) raw = arr;
+      } catch (e) {}
+
+      if (!raw.length) {
+        try {
+          const legacy = JSON.parse(localStorage.getItem(LEGACY_NOTI_KEY) || '[]');
+          if (Array.isArray(legacy) && legacy.length) raw = legacy;
+        } catch (e) {}
+      }
+
+      return raw.map(normalizeNotif).filter(function (n) {
+        return isNotifForCurrentStudent(n, profile);
+      });
+    }
+
+    function syncReadByInStorage(targetIds) {
+      const code = String(getStudentProfile().code || '').trim();
+      if (!code || !targetIds.length) return;
+
+      [NOTIF_STORAGE_KEY, LEGACY_NOTI_KEY].forEach(function (key) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(key) || '[]');
+          if (!Array.isArray(arr) || !arr.length) return;
+          let changed = false;
+          const next = arr.map(function (item) {
+            if (targetIds.indexOf(item.id) === -1) return item;
+            const readBy = Array.isArray(item.readBy) ? item.readBy.slice() : [];
+            if (readBy.indexOf(code) === -1) {
+              readBy.push(code);
+              changed = true;
+            }
+            return Object.assign({}, item, { readBy: readBy });
+          });
+          if (changed) localStorage.setItem(key, JSON.stringify(next));
+        } catch (e) {}
+      });
+    }
+
+    function isUnreadNotif(n, readIds, studentCode) {
+      const code = String(studentCode || '').trim().toLowerCase();
+      const readBy = Array.isArray(n.readBy) ? n.readBy : [];
+      const inReadBy = code && readBy.some(function (x) { return String(x).trim().toLowerCase() === code; });
+      return readIds.indexOf(n.id) === -1 && !inReadBy;
+    }
+
+    function renderNotifications() {
+      const profile = getStudentProfile();
+      const list = getNotifications();
+      const readIds = getReadIds();
+      const unreadCount = list.filter(function (n) { return isUnreadNotif(n, readIds, profile.code); }).length;
+      const badge = document.getElementById('bellBadge');
+      badge.textContent = String(unreadCount);
+      badge.style.display = unreadCount > 0 ? 'inline-flex' : 'none';
+
+      const wrap = document.getElementById('notifDropdownList');
+      if (!list.length) {
+        wrap.innerHTML = '<div class="notif-empty">Chưa có thông báo nào từ giáo viên.</div>';
+        return;
+      }
+      wrap.innerHTML = list.map(function (n) {
+        const isUnread = isUnreadNotif(n, readIds, profile.code);
+        return (
+          '<button type="button" class="notif-item' + (isUnread ? ' unread' : '') + '" onclick="openNotifDetail(\'' + esc(n.id) + '\')">' +
+            '<div class="notif-avatar">GV</div>' +
+            '<div class="notif-body">' +
+              '<div class="notif-text"><strong>Giáo viên</strong> đã gửi ' + esc(n.type || 'thông báo') + ' đến <strong>' + esc(n.target || 'sinh viên') + '</strong></div>' +
+              '<div class="notif-sub">' + esc(n.title || '') + '</div>' +
+              '<div class="notif-time">' + esc(n.time || '') + '</div>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    function toggleNotifDropdown(e) {
+      e.stopPropagation();
+      const dd = document.getElementById('notifDropdown');
+      const btn = document.getElementById('bellBtn');
+      const willOpen = !dd.classList.contains('open');
+      dd.classList.toggle('open', willOpen);
+      btn.classList.toggle('active', willOpen);
+      renderNotifications();
+    }
+
+    function markAllNotifsRead() {
+      const ids = getNotifications().map(function (n) { return n.id; });
+      const merged = Array.from(new Set(getReadIds().concat(ids)));
+      saveReadIds(merged);
+      syncReadByInStorage(ids);
+      renderNotifications();
+    }
+
+    function openNotifDetail(id) {
+      const n = getNotifications().find(function (item) { return item.id === id; });
+      if (!n) return;
+      const readIds = getReadIds();
+      if (readIds.indexOf(id) === -1) {
+        readIds.push(id);
+        saveReadIds(readIds);
+      }
+      syncReadByInStorage([id]);
+      renderNotifications();
+      document.getElementById('notifDetailTitle').textContent = n.title || 'Chi tiết thông báo';
+      document.getElementById('notifDetailBody').innerHTML =
+        '<div style="font-size:12.5px;color:#64748b;">Gửi tới: <strong>' + esc(n.target || '') + '</strong> • ' + esc(n.time || '') + '</div>' +
+        '<div style="font-size:14px;color:#0f172a;white-space:pre-line;line-height:1.55;margin-top:6px;">' + esc(n.content || '') + '</div>';
+      document.getElementById('notifDetailModal').classList.add('open');
+    }
+
+    function closeNotifDetailModal() {
+      document.getElementById('notifDetailModal').classList.remove('open');
+    }
+
+    function openAccountModal(tab) {
+      document.getElementById('notifDropdown').classList.remove('open');
+      document.getElementById('bellBtn').classList.remove('active');
+      const p = getStudentProfile();
+      tempAvatarData = p.avatar || '';
+      document.getElementById('accFullName').value = p.fullName || '';
+      document.getElementById('accCode').value = p.code || '';
+      document.getElementById('accEmail').value = p.email || '';
+      document.getElementById('accDob').value = p.dob || '';
+      document.querySelectorAll('input[name="accGender"]').forEach(function (r) { r.checked = r.value === p.gender; });
+      document.getElementById('profileMsg').textContent = '';
+      document.getElementById('pwdMsg').textContent = '';
+      switchAccountTab(tab || 'profile');
+      document.getElementById('accountModal').classList.add('open');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('accountModal').classList.remove('open');
+    }
+
+    function switchAccountTab(tab) {
+      const isProfile = tab === 'profile';
+      document.getElementById('accountProfilePane').classList.toggle('hidden', !isProfile);
+      document.getElementById('accountPasswordPane').classList.toggle('hidden', isProfile);
+      document.getElementById('tabProfileBtn').classList.toggle('active', isProfile);
+      document.getElementById('tabPasswordBtn').classList.toggle('active', !isProfile);
+    }
+
+    function handleAvatarChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        tempAvatarData = String(reader.result || '');
+        document.getElementById('profileAvatarPreview').innerHTML =
+          '<img src="' + esc(tempAvatarData) + '" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAccountProfile() {
+      const current = getStudentProfile();
+      const fullName = document.getElementById('accFullName').value.trim();
+      const code = document.getElementById('accCode').value.trim();
+      const email = document.getElementById('accEmail').value.trim();
+      const dob = document.getElementById('accDob').value;
+      const genderEl = document.querySelector('input[name="accGender"]:checked');
+      const msg = document.getElementById('profileMsg');
+      if (!fullName || !code) {
+        msg.className = 'form-msg err';
+        msg.textContent = 'Vui lòng nhập đầy đủ họ tên và mã sinh viên.';
+        return;
+      }
+      const updated = Object.assign({}, current, {
+        fullName: fullName, code: code, email: email, dob: dob,
+        gender: genderEl ? genderEl.value : 'Nữ', avatar: tempAvatarData
+      });
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(updated));
+        localStorage.setItem('ct_academy_session', JSON.stringify({ role: 'student', user: code }));
+      } catch (e) {}
+      renderCandidateHeader();
+      renderNotifications();
+      msg.className = 'form-msg';
+      msg.textContent = 'Đã cập nhật hồ sơ thành công.';
+    }
+
+    function saveAccountPassword() {
+      const cur = document.getElementById('pwdCurrent').value;
+      const next = document.getElementById('pwdNew').value;
+      const conf = document.getElementById('pwdConfirm').value;
+      const msg = document.getElementById('pwdMsg');
+      if (!next || next.length < 4) { msg.className = 'form-msg err'; msg.textContent = 'Mật khẩu mới phải có ít nhất 4 ký tự.'; return; }
+      if (next !== conf) { msg.className = 'form-msg err'; msg.textContent = 'Xác nhận mật khẩu mới không khớp.'; return; }
+      const current = getStudentProfile();
+      if (current.password && cur && cur !== current.password) { msg.className = 'form-msg err'; msg.textContent = 'Mật khẩu hiện tại không đúng.'; return; }
+      current.password = next;
+      try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(current)); } catch (e) {}
+      document.getElementById('pwdCurrent').value = '';
+      document.getElementById('pwdNew').value = '';
+      document.getElementById('pwdConfirm').value = '';
+      msg.className = 'form-msg';
+      msg.textContent = 'Đã cập nhật mật khẩu.';
+    }
+
+    document.addEventListener('click', function () {
+      document.getElementById('notifDropdown').classList.remove('open');
+      document.getElementById('bellBtn').classList.remove('active');
+    });
+
+    window.addEventListener('storage', function (e) {
+      if (
+        e.key === NOTIF_STORAGE_KEY ||
+        e.key === LEGACY_NOTI_KEY ||
+        e.key === READ_NOTIF_KEY ||
+        e.key === PROFILE_STORAGE_KEY ||
+        e.key === 'ct_academy_session'
+      ) {
+        renderCandidateHeader();
+        renderNotifications();
+      }
+    });
+
+    /* LOGIC PHÒNG THI */
+    const savedExam = localStorage.getItem('ct_selected_exam');
+    if (savedExam) {
+      try {
+        const ex = JSON.parse(savedExam);
+        if (ex && ex.title) document.getElementById('examTitle').textContent = ex.title + ' (40 câu)';
+      } catch (e) {}
+    }
+
+    function toggleStartBtn() {
+      document.getElementById('startExamBtn').disabled = !document.getElementById('agreeRulesCheck').checked;
+    }
+
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+    function renderTimer() {
+      document.getElementById('timerDisplay').textContent = pad2(Math.floor(remainingSec / 60)) + ':' + pad2(remainingSec % 60);
+    }
+
+    function renderQuestionsScrollList() {
+      const container = document.getElementById('questionsScrollList');
+      container.innerHTML = '';
+      questions.forEach(function (q) {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = 'qCard-' + q.index;
+        const title = document.createElement('div');
+        title.className = 'question-title';
+        title.textContent = q.text;
+        card.appendChild(title);
+        const optGroup = document.createElement('div');
+        optGroup.className = 'options-group';
+        q.options.forEach(function (opt) {
+          const inputId = 'q' + q.number + '_' + opt.value;
+          const label = document.createElement('label');
+          label.className = 'option-item';
+          label.setAttribute('for', inputId);
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.id = inputId;
+          radio.name = 'question_' + q.number;
+          radio.value = opt.value;
+          radio.addEventListener('change', function () {
+            if (submitted || !cameraUnlocked || modalPaused) return;
+            answers[q.index] = opt.value;
+            updateAnsweredUI();
+          });
+          const textSpan = document.createElement('span');
+          textSpan.textContent = opt.label;
+          label.appendChild(radio);
+          label.appendChild(textSpan);
+          optGroup.appendChild(label);
+        });
+        card.appendChild(optGroup);
+        container.appendChild(card);
+      });
+    }
+
+    function renderGrid40() {
+      const grid = document.getElementById('questionGrid40');
+      grid.innerHTML = '';
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'q-btn';
+        btn.id = 'gridBtn-' + i;
+        btn.textContent = String(i + 1);
+        btn.onclick = function () {
+          const targetCard = document.getElementById('qCard-' + i);
+          if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function updateAnsweredUI() {
+      let doneCount = 0;
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const isDone = answers[i] !== null;
+        if (isDone) doneCount++;
+        const gridBtn = document.getElementById('gridBtn-' + i);
+        if (gridBtn) gridBtn.classList.toggle('answered', isDone);
+        const qCard = document.getElementById('qCard-' + i);
+        if (qCard) qCard.classList.toggle('answered-card', isDone);
+      }
+      document.getElementById('answeredCountText').textContent = 'Đã làm: ' + doneCount + ' / ' + TOTAL_QUESTIONS + ' câu';
+    }
+
+    function setExamInteractionLock(isLocked, messageText) {
+      const fieldset = document.getElementById('examFieldset');
+      const banner = document.getElementById('lockBanner');
+      const bannerText = document.getElementById('lockBannerText');
+      const camStatus = document.getElementById('camLiveStatus');
+      cameraUnlocked = !isLocked;
+      syncExamState();
+      fieldset.disabled = isLocked;
+      if (isLocked) {
+        banner.classList.remove('hidden');
+        bannerText.textContent = messageText || 'Bài thi đang bị khóa thao tác.';
+        camStatus.className = 'cam-status blocked';
+        camStatus.textContent = messageText || 'Camera chưa sẵn sàng — bài thi bị khóa';
+      } else {
+        banner.classList.add('hidden');
+        camStatus.className = 'cam-status';
+        camStatus.textContent = 'Camera giám sát đang hoạt động';
+      }
+    }
+
+    async function activateCameraAndUnlockExam() {
+      const videoEl = document.getElementById('examVideo');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setExamInteractionLock(true, 'Trình duyệt không hỗ trợ camera hoặc thiếu HTTPS/localhost — bài thi bị khóa.');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        if (activeStream) activeStream.getTracks().forEach(function (t) { t.stop(); });
+        activeStream = stream;
+        if (videoEl) videoEl.srcObject = stream;
+        const vTracks = stream.getVideoTracks();
+        if (vTracks.length > 0) {
+          vTracks[0].onended = function () {
+            if (!submitted && !isAutoSubmitting) setExamInteractionLock(true, 'Camera đã bị tắt — bài thi bị khóa thao tác.');
+          };
+        }
+        setExamInteractionLock(false);
+        if (typeof window.startAIProctoringLoop === 'function') window.startAIProctoringLoop();
+      } catch (err) {
+        const denied = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
+        setExamInteractionLock(true, denied ? 'Bạn đã từ chối quyền camera — bài thi chưa thể thao tác làm bài.' : 'Không mở được camera — bài thi bị khóa.');
+      }
+    }
+
+    function updateViolationDisplay() {
+      document.getElementById('violationBox').textContent =
+        'Cảnh cáo: ' + warningCount + ' / ' + MAX_WARNINGS_BEFORE_AUTO_SUBMIT +
+        ' lần (Quay mặt >15s: ' + lookAwayWarnings + ' | Mặt thứ 2 >10s: ' + secondFaceWarnings + ')';
+    }
+
+    function openWarningModal(titleText, descText, badgeText) {
+      const dialog = document.getElementById('warningDialog');
+      modalPaused = true;
+      syncExamState();
+      document.getElementById('examFieldset').disabled = true;
+      document.getElementById('warningBadge').textContent = badgeText || 'CẢNH CÁO VI PHẠM';
+      document.getElementById('warningModalTitle').textContent = titleText;
+      document.getElementById('warningModalDesc').textContent = descText;
+      if (typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal();
+    }
+
+    window.acknowledgeWarningAndResume = function () {
+      const dialog = document.getElementById('warningDialog');
+      if (dialog && dialog.open) dialog.close();
+      modalPaused = false;
+      syncExamState();
+      if (typeof window.resetAICountersAfterAck === 'function') window.resetAICountersAfterAck();
+      if (!submitted && !isAutoSubmitting && cameraUnlocked) document.getElementById('examFieldset').disabled = false;
+    };
+
+    document.getElementById('warningDialog').addEventListener('cancel', function (e) { e.preventDefault(); });
+
+    function showAutoSubmitCountdownModal(headingText, detailText, reasonForResult) {
+      if (isAutoSubmitting || submitted) return;
+      isAutoSubmitting = true;
+      cameraUnlocked = false;
+      modalPaused = true;
+      syncExamState();
+      clearInterval(countdownTimer);
+      if (typeof window.stopAIProctoringLoop === 'function') window.stopAIProctoringLoop();
+      setExamInteractionLock(true, headingText);
+      const dialog = document.getElementById('autoSubmitDialog');
+      const countdownEl = document.getElementById('redirectCountdownText');
+      document.getElementById('autoSubmitModalTitle').textContent = headingText;
+      document.getElementById('autoSubmitModalDesc').textContent = detailText;
+      let left = REDIRECT_DELAY_SECONDS;
+      countdownEl.textContent = 'Hệ thống sẽ chuyển sang trang nộp bài sau ' + left + ' giây...';
+      if (typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal();
+      if (redirectTimer) clearInterval(redirectTimer);
+      redirectTimer = setInterval(function () {
+        left -= 1;
+        if (left > 0) {
+          countdownEl.textContent = 'Hệ thống sẽ chuyển sang trang nộp bài sau ' + left + ' giây...';
+        } else {
+          clearInterval(redirectTimer);
+          finishAndGoResult(true, reasonForResult);
+        }
+      }, 1000);
+    }
+
+    document.getElementById('autoSubmitDialog').addEventListener('cancel', function (e) { e.preventDefault(); });
+
+    window.issueWarning = function (reasonText) {
+      if (submitted || isAutoSubmitting) return;
+      warningCount += 1;
+      if (reasonText.indexOf('mặt thứ 2') !== -1 || reasonText.indexOf('Mặt thứ 2') !== -1) secondFaceWarnings += 1;
+      else lookAwayWarnings += 1;
+      violationLogs.push({ time: new Date().toLocaleTimeString('vi-VN'), reason: reasonText });
+      updateViolationDisplay();
+
+      if (warningCount >= MAX_WARNINGS_BEFORE_AUTO_SUBMIT) {
+        showAutoSubmitCountdownModal(
+          'Cảnh cáo lần 3 — Tự động nộp bài',
+          'Bạn đã vi phạm quy chế thi đủ 3 lần (' + reasonText + '). Hệ thống khóa bài và tự động nộp.',
+          reasonText
+        );
+      } else {
+        openWarningModal(
+          'Cảnh cáo lần ' + warningCount + ' / ' + MAX_WARNINGS_BEFORE_AUTO_SUBMIT,
+          reasonText + '. Vui lòng bấm "Đã hiểu" để tiếp tục làm bài.',
+          'CẢNH CÁO ' + warningCount + '/3'
+        );
+      }
+    };
+
+    window.triggerPhoneAutoSubmit = function (reasonText) {
+      if (submitted || isAutoSubmitting) return;
+      violationLogs.push({ time: new Date().toLocaleTimeString('vi-VN'), reason: reasonText });
+      showAutoSubmitCountdownModal(
+        'Phát hiện điện thoại — Tự động nộp bài',
+        reasonText + '. Bài thi đã bị khóa và sẽ tự động nộp.',
+        reasonText
+      );
+    };
+
+    function finishAndGoResult(autoSubmitted, reason) {
+      if (submitted) return;
+      submitted = true;
+      syncExamState();
+      clearInterval(countdownTimer);
+      if (redirectTimer) clearInterval(redirectTimer);
+      if (typeof window.stopAIProctoringLoop === 'function') window.stopAIProctoringLoop();
+      if (activeStream) activeStream.getTracks().forEach(function (t) { t.stop(); });
+
+      const profile = getStudentProfile();
+      const answered = answers.filter(function (a) { return a !== null; }).length;
+      const correct = answers.filter(function (a, i) { return a === questions[i].correct; }).length;
+      const score = Number(((correct / TOTAL_QUESTIONS) * 10).toFixed(2));
+
+      try {
+        localStorage.setItem('ct_exam_result_v1', JSON.stringify({
+          studentName: profile.fullName,
+          mssv: profile.code,
+          score: score,
+          correct: correct,
+          totalQuestions: TOTAL_QUESTIONS,
+          answered: answered,
+          warningCount: warningCount,
+          autoSubmitted: Boolean(autoSubmitted),
+          reason: reason || '',
+          logs: violationLogs,
+          submittedAt: new Date().toLocaleString('vi-VN')
+        }));
+      } catch (e) {}
+
+      window.location.href = 'result.html';
+    }
+
+    async function startExamSession() {
+      document.getElementById('rulesSection').classList.add('hidden');
+      document.getElementById('examSection').classList.remove('hidden');
+      renderQuestionsScrollList();
+      renderGrid40();
+      updateAnsweredUI();
+      updateViolationDisplay();
+      renderTimer();
+
+      await activateCameraAndUnlockExam();
+
+      countdownTimer = setInterval(function () {
+        if (submitted || isAutoSubmitting) return;
+        remainingSec -= 1;
+        if (remainingSec <= 0) {
+          remainingSec = 0;
+          renderTimer();
+          finishAndGoResult(true, 'Hết thời gian làm bài');
+        } else {
+          renderTimer();
+        }
+      }, 1000);
+    }
+
+    renderCandidateHeader();
+    renderNotifications();
+    setInterval(renderNotifications, 3000);
+  </script>
+</body>
+</html>

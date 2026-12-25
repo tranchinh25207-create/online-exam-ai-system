@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - C&T Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg-left: #ffffff;
+      --bg-input: #f1f5f9;
+      --bg-input-focus: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+
+    body.dark-mode {
+      --bg-left: #0f172a;
+      --bg-input: #1e293b;
+      --bg-input-focus: #162033;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-left);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .auth-split {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .form-panel {
+      background-color: var(--bg-left);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 36px;
+    }
+
+    .form-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .back-home:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-center {
+      width: 100%;
+      max-width: 370px;
+      margin: 24px auto;
+    }
+
+    .brand-heading {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-logo-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-heading .sub-label {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .role-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 5px;
+      border-radius: 10px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .role-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .role-btn.active {
+      background-color: var(--bg-left);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .role-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 13px 42px 13px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-wrap input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .input-wrap input:focus {
+      background-color: var(--bg-input-focus);
+      border-color: var(--primary);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
+    }
+
+    .toggle-pass-btn:hover {
+      color: var(--primary);
+    }
+
+    .btn-login-primary {
+      margin-top: 4px;
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-login-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .btn-google-login {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-left);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-google-login:hover {
+      border-color: var(--primary);
+      background-color: var(--bg-input);
+    }
+
+    .google-g-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .form-extra-links {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 24px;
+    }
+
+    .extra-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 2px;
+    }
+
+    .extra-btn:hover {
+      color: var(--primary);
+    }
+
+    .teacher-security-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .auth-feedback {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 20px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .form-footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .welcome-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #0284c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .welcome-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .glow-orb.orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.45), transparent 70%);
+    }
+
+    .glow-orb.orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -100px;
+      left: -70px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.4), transparent 70%);
+    }
+
+    .welcome-glass-card {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      padding: 40px 32px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    .welcome-title {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 18px rgba(15, 23, 42, 0.2);
+    }
+
+    .welcome-title .highlight-text {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffffff, #bae6fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .welcome-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 22px;
+    }
+
+    .welcome-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .welcome-tags span {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .otp-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .otp-backdrop.open {
+      display: flex;
+    }
+
+    .otp-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-left);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      display: grid;
+      gap: 11px;
+    }
+
+    .otp-modal h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .otp-modal p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .vnu-email-readonly {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .otp-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .otp-input:focus {
+      border-color: var(--primary);
+      background: var(--bg-input-focus);
+    }
+
+    .otp-send-btn {
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-left);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .otp-send-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .otp-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .otp-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .otp-btn-cancel,
+    .otp-btn-confirm {
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .otp-btn-cancel {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .otp-btn-confirm {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .auth-split {
+        grid-template-columns: 1fr;
+      }
+      .welcome-banner {
+        min-height: 290px;
+        order: -1;
+        padding: 32px 20px;
+      }
+      .welcome-glass-card {
+        padding: 26px 20px;
+      }
+      .form-panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-split">
+    <div class="form-panel">
+      <div class="form-topbar">
+        <a href="index.html" class="back-home">
+          <i class="fa-solid fa-arrow-left"></i>
+          Trang chủ
+        </a>
+        <button type="button" class="theme-toggle" id="themeBtn" title="Chuyển chế độ Sáng / Tối">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <div class="form-center">
+        <div class="brand-heading">
+          <div class="brand-logo-row">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>C&T Academy</span>
+          </div>
+          <div class="sub-label">ĐĂNG NHẬP</div>
+        </div>
+
+        <div class="role-switcher" role="group" aria-label="Chọn vai trò đăng nhập">
+          <button type="button" class="role-btn active" id="roleStudentBtn" data-role="student">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>Thí sinh</span>
+          </button>
+          <button type="button" class="role-btn" id="roleTeacherBtn" data-role="teacher">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>Giáo viên</span>
+          </button>
+        </div>
+        <div class="role-hint" id="roleHint">
+          Chế độ Thí sinh: làm bài thi và kiểm tra camera giám sát khi vào ca.
+        </div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="input-wrap">
+            <input type="text" id="accountId" placeholder="Mã sinh viên" autocomplete="username" list="recentAccountDatalist" />
+            <datalist id="recentAccountDatalist"></datalist>
+          </div>
+
+          <div class="input-wrap">
+            <input type="password" id="password" placeholder="Mật khẩu" autocomplete="current-password" />
+            <button type="button" class="toggle-pass-btn" id="togglePassBtn" title="Hiện / Ẩn mật khẩu">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+
+          <button type="submit" class="btn-login-primary" id="submitBtn">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>ĐĂNG NHẬP</span>
+          </button>
+
+          <div class="auth-divider">hoặc</div>
+
+          <button type="button" class="btn-google-login" id="googleLoginBtn">
+            <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.28 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.97 11.97 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.28 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+            </svg>
+            <span>Đăng nhập bằng Google</span>
+          </button>
+
+          <div class="form-extra-links">
+            <button type="button" class="extra-btn" id="forgotBtn">
+              <i class="fa-solid fa-key"></i>
+              <span>Quên mật khẩu (OTP @vnu.edu.vn)</span>
+            </button>
+            <div class="teacher-security-note" id="teacherNote" style="display:none;">
+              Tài khoản quản trị giảng viên không có tự đặt lại OTP. Cần cấp/đổi qua Trưởng bộ môn hoặc Admin.
+            </div>
+          </div>
+        </form>
+
+        <div class="auth-feedback" id="authFeedback"></div>
+      </div>
+
+      <div class="form-footer-note">
+        © 2026 C&T Academy — Group 4 - AIT2025
+      </div>
+    </div>
+
+    <aside class="welcome-banner" aria-label="Chào mừng đến với C&T Academy">
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+
+      <div class="welcome-glass-card">
+        <div class="welcome-badge">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>GROUP 4 - AIT2025</span>
+        </div>
+        <h1 class="welcome-title">
+          Welcome to the <span class="highlight-text">C&T Academy</span>
+        </h1>
+        <p class="welcome-desc">
+          Nền tảng thi và tạo đề thi trắc nghiệm trực tuyến — giao diện gọn gàng,
+          theo dõi ca thi nhanh chóng và hỗ trợ làm bài ổn định trên mọi thiết bị.
+        </p>
+        <div class="welcome-tags">
+          <span><i class="fa-solid fa-circle-check"></i> Ngân hàng câu hỏi</span>
+          <span><i class="fa-solid fa-video"></i> Giám sát camera ca thi</span>
+          <span><i class="fa-solid fa-bolt"></i> Chấm điểm tức thì</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="otp-backdrop" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle">
+    <div class="otp-modal">
+      <h3 id="otpTitle">Đặt lại mật khẩu thí sinh qua OTP</h3>
+      <p>Email tự động ghép theo Mã sinh viên (không cho nhập thủ công):</p>
+      <input type="text" class="vnu-email-readonly" id="vnuEmailDisplay" readonly />
+
+      <div class="otp-row">
+        <input type="text" class="otp-input" id="otpInput" placeholder="Nhập mã OTP 6 số" maxlength="6" inputmode="numeric" />
+        <button type="button" class="otp-send-btn" id="sendOtpBtn">Gửi OTP</button>
+      </div>
+
+      <input type="password" class="otp-input" id="newPassInput" placeholder="Mật khẩu mới (tối thiểu 6 ký tự)" />
+      <input type="password" class="otp-input" id="confirmPassInput" placeholder="Nhập lại mật khẩu mới" />
+
+      <div class="otp-status" id="otpStatus"></div>
+
+      <div class="otp-actions">
+        <button type="button" class="otp-btn-cancel" id="otpCloseBtn">Hủy</button>
+        <button type="button" class="otp-btn-confirm" id="otpConfirmBtn">Xác nhận & Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Thay bằng Web Client ID thật từ Google Cloud Console
+    const GOOGLE_CLIENT_ID = '694563591840-39nk60knods4kn85kg8judes9nms64oe.apps.googleusercontent.com';
+
+    const PASSWORDS_KEY = 'ct_academy_user_passwords_v1';
+    const RECENT_ACCOUNTS_KEY = 'ct_academy_recent_accounts_v1';
+    const OTP_TTL_MS = 5 * 60 * 1000;
+
+    const TEACHER_ACCOUNTS = {
+      'gv01': 'GV@2026#01',
+      'gv02': 'GV@2026#02'
+    };
+
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = themeBtn.querySelector('i');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeIcon.classList.toggle('fa-moon', !isDark);
+      themeIcon.classList.toggle('fa-sun', isDark);
+    });
+
+    let selectedRole = 'student';
+    const roleStudentBtn = document.getElementById('roleStudentBtn');
+    const roleTeacherBtn = document.getElementById('roleTeacherBtn');
+    const roleHint = document.getElementById('roleHint');
+    const accountIdInput = document.getElementById('accountId');
+    const recentAccountDatalist = document.getElementById('recentAccountDatalist');
+    const forgotBtn = document.getElementById('forgotBtn');
+    const teacherNote = document.getElementById('teacherNote');
+    const feedback = document.getElementById('authFeedback');
+
+    function setMessage(text, color) {
+      feedback.textContent = text;
+      feedback.style.color = color;
+    }
+
+    function loadRecentAccounts() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(RECENT_ACCOUNTS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecentAccounts(list) {
+      localStorage.setItem(RECENT_ACCOUNTS_KEY, JSON.stringify(list.slice(0, 20)));
+    }
+
+    function recordRecentAccount(role, user) {
+      const cleanUser = (user || '').trim();
+      if (!cleanUser) return;
+      const norm = cleanUser.toLowerCase();
+      const list = loadRecentAccounts();
+      const idx = list.findIndex((item) => item.role === role && item.user.toLowerCase() === norm);
+      if (idx >= 0) {
+        list[idx].count = (list[idx].count || 1) + 1;
+        list[idx].lastUsed = Date.now();
+        list[idx].user = cleanUser;
+      } else {
+        list.push({ role, user: cleanUser, count: 1, lastUsed: Date.now() });
+      }
+      list.sort((a, b) => (b.count - a.count) || (b.lastUsed - a.lastUsed));
+      saveRecentAccounts(list);
+      renderRecentAccounts();
+    }
+
+    function renderRecentAccounts() {
+      const keyword = accountIdInput.value.trim().toLowerCase();
+      const byRole = loadRecentAccounts()
+        .filter((item) => item.role === selectedRole)
+        .sort((a, b) => (b.count - a.count) || (b.lastUsed - a.lastUsed));
+
+      const filtered = keyword
+        ? byRole.filter((item) => item.user.toLowerCase().includes(keyword))
+        : byRole;
+
+      recentAccountDatalist.innerHTML = filtered
+        .slice(0, 8)
+        .map((item) => `<option value="${item.user.replace(/"/g, '"')}"></option>`)
+        .join('');
+    }
+
+    accountIdInput.addEventListener('input', renderRecentAccounts);
+    accountIdInput.addEventListener('focus', renderRecentAccounts);
+
+    function applyRole(role) {
+      selectedRole = role;
+      const isTeacher = role === 'teacher';
+      roleStudentBtn.classList.toggle('active', !isTeacher);
+      roleTeacherBtn.classList.toggle('active', isTeacher);
+      accountIdInput.placeholder = isTeacher ? 'Mã cán bộ / Tài khoản giảng viên (vd: gv01)' : 'Mã sinh viên';
+      roleHint.textContent = isTeacher
+        ? 'Chế độ Quản trị & Giảng viên: tạo đề, quản lý ca thi và giám sát.'
+        : 'Chế độ Thí sinh: làm bài thi và kiểm tra camera giám sát khi vào ca.';
+      forgotBtn.style.display = isTeacher ? 'none' : 'inline-flex';
+      teacherNote.style.display = isTeacher ? 'block' : 'none';
+      setMessage('', '');
+      renderRecentAccounts();
+    }
+
+    roleStudentBtn.addEventListener('click', () => applyRole('student'));
+    roleTeacherBtn.addEventListener('click', () => applyRole('teacher'));
+
+    const passInput = document.getElementById('password');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+    togglePassBtn.addEventListener('click', () => {
+      const hidden = passInput.type === 'password';
+      passInput.type = hidden ? 'text' : 'password';
+      togglePassBtn.innerHTML = hidden
+        ? '<i class="fa-solid fa-eye-slash"></i>'
+        : '<i class="fa-solid fa-eye"></i>';
+    });
+
+    function buildVnuEmailFromCode(rawCode) {
+      const trimmed = (rawCode || '').trim().toLowerCase();
+      if (!trimmed) return '';
+      const prefix = trimmed.includes('@') ? trimmed.split('@')[0].trim() : trimmed;
+      if (!/^[a-z0-9._-]+$/i.test(prefix)) return '';
+      return `${prefix}@vnu.edu.vn`;
+    }
+
+    function loadPasswords() {
+      try {
+        return JSON.parse(localStorage.getItem(PASSWORDS_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function savePasswords(map) {
+      localStorage.setItem(PASSWORDS_KEY, JSON.stringify(map));
+    }
+
+    // --- GOOGLE OAUTH THẬT (CHUYỂN HƯỚNG / POPUP CHỌN NICK GOOGLE) ---
+    let googleTokenClient = null;
+
+    function ensureGoogleTokenClient() {
+      if (window.location.protocol === 'file:') {
+        setMessage('Google OAuth không chạy trên file://. Hãy mở qua http://localhost (ví dụ Live Server).', '#dc2626');
+        return null;
+      }
+      if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_OAUTH_CLIENT_ID')) {
+        setMessage('Chưa cấu hình GOOGLE_CLIENT_ID thật từ Google Cloud Console.', '#dc2626');
+        return null;
+      }
+      if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+        setMessage('Đang tải thư viện Google, thử lại sau 1 giây.', '#dc2626');
+        return null;
+      }
+      if (!googleTokenClient) {
+        googleTokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: '694563591840-39nk60knods4kn85kg8judes9nms64oe.apps.googleusercontent.com',
+          scope: 'openid email profile',
+          callback: async (tokenResponse) => {
+            if (!tokenResponse || !tokenResponse.access_token) {
+              setMessage('Không nhận được xác thực từ Google.', '#dc2626');
+              return;
+            }
+            try {
+              const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+              });
+              const profile = await res.json();
+              const email = (profile.email || '').toLowerCase();
+              const code = email.includes('@') ? email.split('@')[0] : email;
+
+              if (selectedRole === 'teacher') {
+                const isAllowedTeacher = Boolean(TEACHER_ACCOUNTS[code]);
+                if (!isAllowedTeacher) {
+                  setMessage(`Email ${email} chưa được cấp quyền giảng viên.`, '#dc2626');
+                  return;
+                }
+                recordRecentAccount('teacher', code);
+                localStorage.setItem(
+                  'ct_academy_session',
+                  JSON.stringify({
+                    role: 'teacher',
+                    admin: true,
+                    user: code,
+                    email,
+                    name: profile.name || code,
+                    provider: 'google',
+                    at: Date.now()
+                  })
+                );
+                window.location.href = 'teacher.html';
+                return;
+              }
+
+              recordRecentAccount('student', code);
+              localStorage.setItem(
+                'ct_academy_session',
+                JSON.stringify({
+                  role: 'student',
+                  admin: false,
+                  user: code,
+                  email,
+                  name: profile.name || code,
+                  provider: 'google',
+                  at: Date.now()
+                })
+              );
+              window.location.href = 'student.html';
+            } catch {
+              setMessage('Lỗi lấy thông tin tài khoản Google.', '#dc2626');
+            }
+          }
+        });
+      }
+      return googleTokenClient;
+    }
+
+    document.getElementById('googleLoginBtn').addEventListener('click', () => {
+      const client = ensureGoogleTokenClient();
+      if (!client) return;
+      setMessage('', '');
+      // prompt: 'select_account' ép Google hiển thị danh sách nick Google thật để chọn
+      client.requestAccessToken({ prompt: 'select_account' });
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = accountIdInput.value.trim();
+      const pass = passInput.value;
+      const idLabel = selectedRole === 'teacher' ? 'mã giảng viên' : 'Mã sinh viên';
+
+      if (!code || !pass) {
+        setMessage(`Vui lòng nhập đầy đủ ${idLabel} và Mật khẩu.`, '#dc2626');
+        return;
+      }
+
+      const normCode = code.toLowerCase();
+      const passwords = loadPasswords();
+      const key = `${selectedRole}:${normCode}`;
+
+      if (selectedRole === 'teacher') {
+        const expectedPass = passwords[key] || TEACHER_ACCOUNTS[normCode];
+        if (!expectedPass) {
+          setMessage('Tài khoản giảng viên chưa được cấp trên hệ thống.', '#dc2626');
+          return;
+        }
+        if (pass !== expectedPass) {
+          setMessage('Mật khẩu quản trị giảng viên không chính xác.', '#dc2626');
+          return;
+        }
+        recordRecentAccount('teacher', code);
+        localStorage.setItem(
+          'ct_academy_session',
+          JSON.stringify({ role: 'teacher', admin: true, user: code, at: Date.now() })
+        );
+        window.location.href = 'teacher.html';
+        return;
+      }
+
+      if (passwords[key] && passwords[key] !== pass) {
+        setMessage('Mật khẩu không khớp với mật khẩu vừa đặt lại.', '#dc2626');
+        return;
+      }
+
+      recordRecentAccount('student', code);
+      localStorage.setItem(
+        'ct_academy_session',
+        JSON.stringify({ role: 'student', admin: false, user: code, email: buildVnuEmailFromCode(code), at: Date.now() })
+      );
+      window.location.href = 'student.html';
+    });
+
+    const otpModal = document.getElementById('otpModal');
+    const vnuEmailDisplay = document.getElementById('vnuEmailDisplay');
+    const otpInput = document.getElementById('otpInput');
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const newPassInput = document.getElementById('newPassInput');
+    const confirmPassInput = document.getElementById('confirmPassInput');
+    const otpStatus = document.getElementById('otpStatus');
+
+    let activeOtp = null;
+    let activeCode = '';
+    let activeEmail = '';
+    let cooldownTimer = null;
+
+    function setOtpStatus(text, color) {
+      otpStatus.textContent = text;
+      otpStatus.style.color = color;
+    }
+
+    function startCooldown(seconds) {
+      clearInterval(cooldownTimer);
+      let left = seconds;
+      sendOtpBtn.disabled = true;
+      sendOtpBtn.textContent = `Gửi lại (${left}s)`;
+      cooldownTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(cooldownTimer);
+          sendOtpBtn.disabled = false;
+          sendOtpBtn.textContent = 'Gửi OTP';
+        } else {
+          sendOtpBtn.textContent = `Gửi lại (${left}s)`;
+        }
+      }, 1000);
+    }
+
+    async function generateAndSendOtp() {
+      sendOtpBtn.disabled = true;
+      setOtpStatus('Đang gửi mã OTP về email...', '#2563eb');
+
+      try {
+        const res = await fetch('http://localhost:3001/api/send-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: activeEmail })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          setOtpStatus(data.message || 'Gửi OTP thất bại.', '#dc2626');
+          sendOtpBtn.disabled = false;
+          return;
+        }
+
+        setOtpStatus(`Đã gửi OTP tới ${activeEmail}. Hãy kiểm tra hộp thư (cả mục Spam).`, '#16a34a');
+        startCooldown(30);
+      } catch (err) {
+        setOtpStatus('Không kết nối được máy chủ gửi mail (cổng 3001).', '#dc2626');
+        sendOtpBtn.disabled = false;
+      }
+    }
+
+    forgotBtn.addEventListener('click', () => {
+      if (selectedRole !== 'student') return;
+      const rawCode = accountIdInput.value.trim();
+      const vnuEmail = buildVnuEmailFromCode(rawCode);
+      if (!vnuEmail) {
+        setMessage('Vui lòng nhập Mã sinh viên trước khi bấm Quên mật khẩu.', '#dc2626');
+        accountIdInput.focus();
+        return;
+      }
+
+      activeCode = rawCode;
+      activeEmail = vnuEmail;
+      vnuEmailDisplay.value = vnuEmail;
+      otpInput.value = '';
+      newPassInput.value = '';
+      confirmPassInput.value = '';
+      setMessage('', '');
+      otpModal.classList.add('open');
+      generateAndSendOtp();
+      otpInput.focus();
+    });
+
+    sendOtpBtn.addEventListener('click', () => {
+      if (activeEmail) generateAndSendOtp();
+    });
+
+    document.getElementById('otpCloseBtn').addEventListener('click', () => {
+      otpModal.classList.remove('open');
+    });
+
+    otpModal.addEventListener('click', (e) => {
+      if (e.target === otpModal) otpModal.classList.remove('open');
+    });
+
+    document.getElementById('otpConfirmBtn').addEventListener('click', () => {
+      const enteredOtp = otpInput.value.trim();
+      const nextPass = newPassInput.value;
+      const confirmPass = confirmPassInput.value;
+
+      if (!activeOtp || activeOtp.email !== activeEmail) {
+        setOtpStatus('Chưa có mã OTP hợp lệ. Hãy bấm Gửi OTP.', '#dc2626');
+        return;
+      }
+      if (Date.now() > activeOtp.expiresAt) {
+        setOtpStatus('Mã OTP đã hết hạn. Hãy bấm Gửi OTP lại.', '#dc2626');
+        return;
+      }
+      if (enteredOtp !== activeOtp.code) {
+        setOtpStatus('Mã OTP không chính xác.', '#dc2626');
+        return;
+      }
+      if (nextPass.length < 6) {
+        setOtpStatus('Mật khẩu mới phải có ít nhất 6 ký tự.', '#dc2626');
+        return;
+      }
+      if (nextPass !== confirmPass) {
+        setOtpStatus('Mật khẩu nhập lại không khớp.', '#dc2626');
+        return;
+      }
+
+      const passwords = loadPasswords();
+      passwords[`student:${activeCode.toLowerCase()}`] = nextPass;
+      savePasswords(passwords);
+
+      accountIdInput.value = activeCode;
+      passInput.value = nextPass;
+      activeOtp = null;
+      otpModal.classList.remove('open');
+      setMessage(`Đã đặt lại mật khẩu cho ${activeEmail}. Bạn có thể bấm ĐĂNG NHẬP ngay.`, '#16a34a');
+    });
+
+    renderRecentAccounts();
+  </script>
+</body>
+</html>

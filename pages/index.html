@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C&T Academy - Hệ thống thi trắc nghiệm online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-section: #f8fafc;
+      --card-bg: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+    }
+
+    body.dark-mode {
+      --bg-page: #0f172a;
+      --bg-section: #162033;
+      --card-bg: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --primary-soft: rgba(37, 99, 235, 0.18);
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Thanh tiến độ cuộn trang cơ bản */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      z-index: 999;
+      transition: width 0.1s linear;
+    }
+
+    .wrapper {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 1. HEADER */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .login-link {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .login-link:hover {
+      transform: translateY(-2px);
+      background: #e2e8f0;
+    }
+
+    /* 2. HERO SECTION */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 40px;
+      padding: 36px 0 72px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-blue {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-blue:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-gray {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-gray:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      justify-self: center;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .mascot-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08);
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .mascot-media {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mascot-media img,
+    .mascot-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mascot-text strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .mascot-text span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .mascot-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    /* Hiệu ứng xuất hiện khi cuộn */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3. SECTION CHUNG */
+    .section-block {
+      padding: 68px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-block.tinted {
+      background-color: var(--bg-section);
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-title h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-title h2 span {
+      color: var(--primary);
+    }
+
+    .section-title p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .feature-box {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .square-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .sq-amber {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .sq-sky {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .sq-emerald {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .feature-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* PHẦN TEST THỬ ĐƠN GIẢN */
+    .quick-quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .quick-q-text {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .quick-choices {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quick-choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-section);
+      cursor: pointer;
+      font-size: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .quick-choice:hover {
+      border-color: var(--primary);
+    }
+
+    .quick-choice input {
+      accent-color: var(--primary);
+    }
+
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-result {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* QUY ĐỊNH SỬ DỤNG HỆ THỐNG */
+    .rules-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .rules-image-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .rules-image-box svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    .rules-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .rule-item:hover {
+      transform: translateX(4px);
+    }
+
+    .rule-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .rule-item h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rule-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+  
+    .team-two-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 320px));
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .member-square-box {
+      aspect-ratio: 1 / 1;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.22s ease;
+    }
+
+    .member-square-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .mini-photo-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      border: 2px dashed var(--primary);
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mini-photo-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .member-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .member-mssv {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .testimonials-box {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .testimonials-box p.lead-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .rating-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .rating-summary {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .rating-score {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stars-row {
+      color: #f59e0b;
+      font-size: 15px;
+      margin: 8px 0;
+    }
+
+    .rating-bars {
+      margin-top: 14px;
+      display: grid;
+      gap: 7px;
+      text-align: left;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .rating-bar-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 34px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #2563eb;
+      border-radius: 999px;
+    }
+
+    .feedback-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+
+    .feedback-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .feedback-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .feedback-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .verified-badge {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .feedback-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .feedback-item strong {
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .feedback-shot {
+      margin-top: 10px;
+      width: 100%;
+      max-height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+
+    .site-footer {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 52px 0 28px;
+    }
+
+    .footer-three-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+
+    .footer-col-left {
+      text-align: left;
+    }
+
+    .footer-col-center {
+      text-align: center;
+    }
+
+    .footer-col-right {
+      text-align: right;
+    }
+
+    .footer-col h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .footer-col p {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    .connect-links {
+      display: inline-flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .connect-links a {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .connect-links a:hover {
+      background: #ffffff;
+      color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .copyright-line {
+      text-align: center;
+      font-size: 13px;
+      color: #bfdbfe;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    @media (max-width: 900px) {
+
+      .hero,
+      .row-3,
+      .rules-layout,
+      .team-two-grid,
+      .rating-layout,
+      .feedback-cards,
+      .footer-three-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .footer-col-left,
+      .footer-col-center,
+      .footer-col-right {
+        text-align: center;
+      }
+
+      .connect-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <div class="wrapper">
+    <!-- 1. HEADER -->
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-badge"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>C&T Academy</span>
+      </a>
+
+      <div class="topbar-right">
+        <button class="icon-btn" id="themeBtn" title="Chuyển chế độ Sáng / Tối">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="login.html" class="login-link">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          ĐĂNG NHẬP
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. HERO -->
+    <section class="hero">
+      <div>
+        <h1>Hệ thống thi và tạo đề thi trắc nghiệm online tốt nhất.</h1>
+        <p>
+          Hỗ trợ bạn các chức năng tốt nhất để dễ dàng tạo và quản lý ngân hàng câu hỏi,
+          đề thi trắc nghiệm, bài giảng. Tổ chức các kỳ thi online, giao bài tập về nhà
+          trên mọi nền tảng Web, Mobile...
+        </p>
+        <div class="hero-actions">
+          <a href="#test-nhanh" class="btn-blue">
+            <i class="fa-solid fa-pen-to-square"></i>
+            Test thử câu hỏi
+          </a>
+          <a href="#xu-ly-su-co" class="btn-gray">
+            <i class="fa-solid fa-shield-halved"></i>
+            Xử lý sự cố
+          </a>
+          <a href="login.html" class="btn-gray">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Vào trang đăng nhập
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg class="hero-art" viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="255" cy="195" rx="185" ry="125" fill="#EFF6FF" />
+          <circle cx="115" cy="120" r="24" fill="#DBEAFE" />
+          <circle cx="405" cy="145" r="18" fill="#DBEAFE" />
+          <rect x="145" y="75" width="180" height="120" rx="12" fill="#1E293B" />
+          <rect x="155" y="85" width="160" height="90" rx="6" fill="#3B82F6" />
+          <circle cx="235" cy="130" r="22" fill="#93C5FD" fill-opacity="0.4" />
+          <polygon points="230,120 230,140 246,130" fill="#FFFFFF" />
+          <rect x="95" y="135" width="90" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+          <rect x="110" y="175" width="12" height="22" rx="3" fill="#60A5FA" />
+          <rect x="130" y="160" width="12" height="37" rx="3" fill="#2563EB" />
+          <rect x="150" y="150" width="12" height="47" rx="3" fill="#38BDF8" />
+          <rect x="125" y="275" width="230" height="24" rx="6" fill="#2563EB" />
+          <rect x="140" y="250" width="210" height="24" rx="6" fill="#DC2626" />
+          <rect x="155" y="226" width="185" height="24" rx="6" fill="#F59E0B" />
+        </svg>
+
+        
+        <div class="mascot-card">
+          <div class="mascot-media">
+            <img src="mascot-boy.png" alt="Cậu bé áo xanh đồng hành học tập"
+              onerror="this.style.display='none'; document.getElementById('mascotSvg').style.display='block';" />
+            <svg id="mascotSvg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="120" fill="#DBEAFE" />
+              <circle cx="60" cy="46" r="24" fill="#FDE68A" />
+              <path d="M36 42 C40 16, 80 16, 84 42 C72 32, 48 32, 36 42 Z" fill="#3B2F2F" />
+              <circle cx="51" cy="48" r="3.2" fill="#0F172A" />
+              <circle cx="69" cy="48" r="3.2" fill="#0F172A" />
+              <path d="M52 58 Q60 65 68 58" stroke="#0F172A" stroke-width="2.8" fill="none" stroke-linecap="round" />
+              <path d="M28 116 C32 82, 88 82, 92 116 Z" fill="#2563EB" />
+              <rect x="44" y="88" width="32" height="22" rx="4" fill="#EFF6FF" />
+            </svg>
+          </div>
+          <div class="mascot-text">
+            <strong>Học & thi thông minh</strong>
+            <span>Bài giảng sinh động, thực hành trực quan và theo dõi điểm từng ca thi.</span>
+            <span class="mascot-tag">Mascot C&T Academy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  
+  <section class="section-block tinted reveal">
+    <div class="wrapper">
+      <div class="section-title">
+        <h2>Trải nghiệm học & thi <span>trực quan</span></h2>
+        <p>Bổ sung thêm ý tưởng từ ảnh tham khảo: lộ trình rõ ràng, thực hành nhanh và đánh giá minh bạch.</p>
+      </div>
+
+      <div class="row-3">
+        <div class="feature-box">
+          <div class="square-icon sq-sky"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Học tập thông minh</h3>
+          <p>Ôn tập theo mức độ câu hỏi và làm quen cấu trúc đề trước khi vào ca thi chính thức.</p>
+        </div>
+        <div class="feature-box">
+          <div class="square-icon sq-emerald"><i class="fa-solid fa-chart-column"></i></div>
+          <h3>Theo dõi tiến độ & điểm</h3>
+          <p>Xem nhanh điểm trung bình, lịch sử nộp bài và thống kê từng ca thi ngay trên hệ thống.</p>
+        </div>
+        <div class="feature-box">
+          <div class="square-icon sq-amber"><i class="fa-solid fa-bell"></i></div>
+          <h3>Thông báo kịp thời</h3>
+          <p>Cập nhật lịch mở đề, quy chế phòng thi và kết quả kiểm tra tới từng nhóm sinh viên.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="xu-ly-su-co" class="section-block reveal">
+    <div class="wrapper">
+      <div class="section-title">
+        <h2>Cách xử lý sự cố khi <span>làm bài</span></h2>
+        <p>Các cơ chế hỗ trợ giúp thí sinh giảm thiểu rủi ro khi gặp sự cố đường truyền hoặc thao tác ngoài ý muốn.</p>
+      </div>
+
+      <div class="row-3">
+        <div class="feature-box">
+          <div class="square-icon sq-amber"><i class="fa-solid fa-wifi"></i></div>
+          <h3>Rớt mạng / Mất kết nối</h3>
+          <p>Giữ nguyên trang làm bài, chuyển sang mạng dự phòng và tải lại trang (F5) khi có mạng để đồng bộ tiếp.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="square-icon sq-sky"><i class="fa-solid fa-window-restore"></i></div>
+          <h3>Chuyển tab / Tắt nhầm trình duyệt</h3>
+          <p>Hệ thống cảnh báo khi rời tab thi và cho phép đăng nhập lại khi ca thi còn thời gian; quá số lần cảnh báo
+            sẽ tự nộp bài.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="square-icon sq-emerald"><i class="fa-solid fa-clock"></i></div>
+          <h3>Hết giờ làm bài</h3>
+          <p>Khi đồng hồ đếm ngược kết thúc, hệ thống tự động thu bài và ghi nhận các đáp án đã chọn tính đến thời điểm
+            đó.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="test-nhanh" class="section-block tinted reveal">
+    <div class="wrapper">
+      <div class="section-title">
+        <h2>Test thử trả lời <span>câu hỏi</span></h2>
+        <p>Chọn một đáp án bên dưới và bấm Kiểm tra để xem kết quả.</p>
+      </div>
+
+      <div class="quick-quiz-box">
+        <div class="quick-q-text">
+          Câu hỏi: Khi đang làm bài thi trắc nghiệm mà bị rớt mạng tạm thời, bạn nên làm gì?
+        </div>
+
+        <div class="quick-choices" id="quickChoices">
+          <label class="quick-choice">
+            <input type="radio" name="quickAns" value="A" />
+            <span>A. Giữ nguyên trang, kết nối lại mạng và tải lại trang (F5)</span>
+          </label>
+          <label class="quick-choice">
+            <input type="radio" name="quickAns" value="B" />
+            <span>B. Tắt trình duyệt và không vào lại nữa</span>
+          </label>
+          <label class="quick-choice">
+            <input type="radio" name="quickAns" value="C" />
+            <span>C. Xóa toàn bộ dữ liệu trình duyệt ngay lập tức</span>
+          </label>
+          <label class="quick-choice">
+            <input type="radio" name="quickAns" value="D" />
+            <span>D. Đăng nhập bằng tài khoản người khác để làm tiếp</span>
+          </label>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="btn-blue" id="quickCheckBtn">
+            <i class="fa-solid fa-check"></i> Kiểm tra
+          </button>
+          <button type="button" class="btn-gray" id="quickResetBtn">
+            <i class="fa-solid fa-rotate-left"></i> Làm lại
+          </button>
+        </div>
+
+        <div class="quick-result" id="quickResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. QUY ĐỊNH KHI SỬ DỤNG HỆ THỐNG -->
+  <section id="quy-dinh" class="section-block reveal">
+    <div class="wrapper">
+      <div class="section-title">
+        <h2>Quy định khi <span>sử dụng hệ thống</span></h2>
+        <p>Những nguyên tắc cần tuân thủ để đảm bảo kỳ thi diễn ra công bằng, ổn định và đúng quy chế.</p>
+      </div>
+
+      <div class="rules-layout">
+        <div class="rules-image-box">
+          <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="24" width="312" height="232" rx="18" fill="#EFF6FF" />
+            <rect x="78" y="48" width="204" height="184" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2" />
+            <circle cx="112" cy="86" r="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+            <path d="M107 86L110.5 89.5L117 83" stroke="#2563EB" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <rect x="134" y="81" width="116" height="10" rx="5" fill="#1E293B" />
+
+            <circle cx="112" cy="126" r="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+            <path d="M107 126L110.5 129.5L117 123" stroke="#2563EB" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <rect x="134" y="121" width="102" height="10" rx="5" fill="#64748B" />
+
+            <circle cx="112" cy="166" r="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+            <path d="M107 166L110.5 169.5L117 163" stroke="#2563EB" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <rect x="134" y="161" width="122" height="10" rx="5" fill="#64748B" />
+
+            <rect x="102" y="194" width="156" height="22" rx="6" fill="#2563EB" />
+            <rect x="135" y="202" width="90" height="6" rx="3" fill="#FFFFFF" />
+          </svg>
+        </div>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <div class="rule-icon"><i class="fa-solid fa-id-card"></i></div>
+            <div>
+              <h3>Sử dụng đúng tài khoản cá nhân</h3>
+              <p>Mỗi người học đăng nhập bằng tài khoản của riêng mình, không chia sẻ thông tin đăng nhập hay thi hộ.
+              </p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-icon"><i class="fa-solid fa-ban"></i></div>
+            <div>
+              <h3>Không rời tab hoặc mở công cụ gian lận</h3>
+              <p>Trong suốt thời gian làm bài, hạn chế chuyển tab, thu nhỏ cửa sổ hoặc sử dụng phần mềm can thiệp trái
+                phép.</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div>
+              <h3>Tuân thủ thời gian mở và đóng ca thi</h3>
+              <p>Vào phòng thi đúng khung giờ quy định và chủ động nộp bài trước khi đồng hồ đếm ngược kết thúc.</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-icon"><i class="fa-solid fa-battery-half"></i></div>
+            <div>
+              <h3>Chủ động kiểm tra thiết bị và kết nối</h3>
+              <p>Đảm bảo pin, sạc và đường truyền ổn định trước khi bắt đầu làm bài để hạn chế gián đoạn giữa chừng.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="doi-ngu" class="section-block tinted reveal">
+    <div class="wrapper">
+      <div class="section-title">
+        <h2>Đội ngũ <span>phát triển</span></h2>
+        <p>Thành viên thực hiện thiết kế và phát triển hệ thống thi trắc nghiệm trực tuyến.</p>
+      </div>
+<div class="team-two-grid">
+  <div class="member-square-box">
+    <div class="mini-photo-frame" style="width: 96px; height: 96px; overflow: hidden; border-radius: 14px; background: #eaf2ff;">
+      <img src="image/chinh.jpg" alt="Trần Thị Chinh" style="width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; display: block;" />
+    </div>
+    <div class="member-name">
+      Trần Thị Chinh
+      <span class="member-mssv">25071162</span>
+    </div>
+  </div>
+
+  <div class="member-square-box">
+    <div class="mini-photo-frame" style="width: 96px; height: 96px; overflow: hidden; border-radius: 14px; background: #eaf2ff;">
+      <img src="image/tra.jpg" alt="Nguyễn Ngọc Bích Trà" style="width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; display: block;" />
+    </div>
+    <div class="member-name">
+      Nguyễn Ngọc Bích Trà
+      <span class="member-mssv">25071192</span>
+    </div>
+  </div>
+</div>
+    </div>
+  </section>
+
+
+  <section id="ve-chung-toi" class="section-block reveal">
+    <div class="wrapper">
+      <div class="testimonials-box">
+        <div class="section-title" style="margin-bottom: 16px;">
+          <h2>Mọi người nói gì <span>về chúng tôi</span></h2>
+        </div>
+        <p class="lead-text">
+          C&T Academy hướng đến giao diện rõ ràng, thao tác nhanh gọn, hỗ trợ lưu trạng thái khi gặp sự cố
+          và giúp việc tổ chức, làm bài trắc nghiệm trực tuyến thuận tiện hơn.
+        </p>
+
+        <div class="rating-layout">
+          <div class="rating-summary">
+            <div class="rating-score">4.9 / 5</div>
+            <div class="stars-row">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div style="font-size:13px;color:var(--text-secondary);">Dựa trên phản hồi kiểm thử lớp</div>
+            <div class="rating-bars">
+              <div class="rating-bar-row"><span>5 sao</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:92%"></div>
+                </div><span>92%</span>
+              </div>
+              <div class="rating-bar-row"><span>4 sao</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:8%"></div>
+                </div><span>8%</span>
+              </div>
+              <div class="rating-bar-row"><span>3 sao</span>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:0%"></div>
+                </div><span>0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-cards">
+            <div class="feedback-item">
+              <div class="feedback-top">
+                <span class="stars-row" style="margin:0;">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </span>
+                <span class="verified-badge">Đã xác thực</span>
+              </div>
+              <p>"Bố cục trang gọn gàng, dễ theo dõi từ phần giới thiệu, hướng dẫn xử lý sự cố đến mục làm thử câu hỏi."
+              </p>
+              <strong>Sinh viên tham gia kiểm thử</strong>
+              <img src="feedback-real-1.png" alt="Ảnh phản hồi sinh viên" class="feedback-shot"
+                onerror="this.style.display='none';" />
+            </div>
+
+            <div class="feedback-item">
+              <div class="feedback-top">
+                <span class="stars-row" style="margin:0;">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </span>
+                <span class="verified-badge">Đã xác thực</span>
+              </div>
+              <p>"Các quy định và thao tác làm bài được trình bày rõ ràng, giúp người dùng nắm nhanh cách sử dụng hệ
+                thống."</p>
+              <strong>Nhóm phát triển Group 4- AIT2025</strong>
+              <img src="feedback-real-2.png" alt="Ảnh phản hồi nhóm phát triển" class="feedback-shot"
+                onerror="this.style.display='none';" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CHÂN TRANG XANH -->
+  <footer class="site-footer">
+    <div class="wrapper">
+      <div class="footer-three-cols">
+        <div class="footer-col footer-col-left">
+          <h3>Thông tin</h3>
+          <p>C&T Academy — Hệ thống tạo đề và thi trắc nghiệm trực tuyến phục vụ học tập, kiểm tra.</p>
+        </div>
+
+        <div class="footer-col footer-col-center">
+          <h3>Địa chỉ</h3>
+          <p>Hòa Lạc / Hà Nội — Đồ án 1- Thiết kế Web</p>
+        </div>
+
+        <div class="footer-col footer-col-right">
+          <h3>Kết nối</h3>
+          <div class="connect-links">
+            <a href="https://github.com/chinhthulaunguyenly6-glitch/online-exam-ai-system.git" title="GitHub"><i
+                class="fa-brands fa-github"></i></a>
+            <a href="https://web.facebook.com/ChinhTran25112007?mibextid=wwXIfr&rdid=qVlr1lW9hwcr6Q0V&share_url=https%3A%2F%2Fweb.facebook.com%2Fshare%2F1A8ZYKWhV8%2F%3Fmibextid%3DwwXIfr%26_rdc%3D1%26_rdr#"
+              title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=25071162@vnu.edu.vn" target="_blank"
+              rel="noopener noreferrer" title="Gửi email tới 25071162@vnu.edu.vn">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright-line">
+        © 2026 C&T Academy — Group 4- AIT2025.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = themeBtn.querySelector('i');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeIcon.classList.toggle('fa-moon', !isDark);
+      themeIcon.classList.toggle('fa-sun', isDark);
+    });
+
+    const scrollBar = document.getElementById('scrollBar');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      scrollBar.style.width = pct + '%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const QUICK_KEY = 'ct_academy_quick_test_v1';
+    const radios = document.querySelectorAll('input[name="quickAns"]');
+    const quickResult = document.getElementById('quickResult');
+
+    const savedVal = localStorage.getItem(QUICK_KEY);
+    if (savedVal) {
+      const target = document.querySelector(`input[name="quickAns"][value="${savedVal}"]`);
+      if (target) target.checked = true;
+    }
+
+    radios.forEach((r) => {
+      r.addEventListener('change', () => {
+        localStorage.setItem(QUICK_KEY, r.value);
+        quickResult.style.display = 'none';
+      });
+    });
+
+    document.getElementById('quickCheckBtn').addEventListener('click', () => {
+      const checked = document.querySelector('input[name="quickAns"]:checked');
+      quickResult.style.display = 'block';
+      if (!checked) {
+        quickResult.style.color = '#d97706';
+        quickResult.textContent = 'Bạn chưa chọn đáp án nào.';
+        return;
+      }
+      if (checked.value === 'A') {
+        quickResult.style.color = '#16a34a';
+        quickResult.textContent = 'Chính xác! Đáp án đúng là A.';
+      } else {
+        quickResult.style.color = '#dc2626';
+        quickResult.textContent = 'Chưa đúng. Đáp án đúng là A.';
+      }
+    });
+
+    document.getElementById('quickResetBtn').addEventListener('click', () => {
+      localStorage.removeItem(QUICK_KEY);
+      radios.forEach((r) => {r.checked = false;});
+      quickResult.style.display = 'none';
+    });
+  </script>
+</body>
+
+</html>

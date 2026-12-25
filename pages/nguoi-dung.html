@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Người dùng - C&T Academy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f4f6f9; color: #0f172a; min-height: 100vh; }
+
+    .dashboard-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%); color: #fff; padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .brand-box { padding: 8px 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.22); margin-bottom: 12px; }
+    .brand-title { font-size: 19px; font-weight: bold; }
+    .brand-sub { font-size: 12.5px; color: #dbeafe; margin-top: 4px; }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-link { display: block; text-decoration: none; padding: 10px 12px; border-radius: 8px; color: #eff6ff; font-size: 13.5px; font-weight: bold; }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.16); }
+    .nav-link.active { background: #fff; color: #1d4ed8; }
+    .sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .teacher-chip { font-size: 12.5px; color: #e0f2fe; padding: 0 4px; }
+    .back-dash-link { display: block; text-align: center; text-decoration: none; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); font-size: 13px; font-weight: bold; }
+
+    .main-area { padding: 20px 24px; min-width: 0; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; }
+
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .card-title { font-size: 18px; font-weight: bold; color: #0f172a; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-primary { padding: 9px 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-light { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+    .btn-light:hover { background: #f8fafc; }
+
+    .filter-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .filter-select { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-size: 13px; font-weight: bold; }
+    .search-input { flex: 1; min-width: 220px; max-width: 360px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #0f172a; }
+    .status-note { font-size: 12.5px; font-weight: bold; color: #15803d; margin-bottom: 12px; min-height: 18px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid #cbd5e1; }
+    table { width: 100%; border-collapse: collapse; min-width: 840px; font-size: 13px; }
+    thead th { padding: 10px 12px; text-align: left; color: #334155; font-weight: bold; background: #f8fafc; border-bottom: 1.5px solid #cbd5e1; border-right: 1px solid #cbd5e1; white-space: nowrap; }
+    thead th:last-child { border-right: none; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; color: #0f172a; vertical-align: middle; }
+    tbody td:last-child { border-right: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .user-cell { display: flex; align-items: center; gap: 10px; }
+    .avatar-circle { width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .avatar-circle.lecturer { background: #dbeafe; color: #1e3a8a; }
+    .user-name { font-weight: bold; color: #0f172a; }
+    .user-email { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+    .status-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: bold; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    .action-btns { display: flex; gap: 6px; }
+    .btn-act { padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: #334155; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .btn-act:hover { background: #f8fafc; color: #0f172a; }
+    .btn-act.del:hover { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+
+    .footer-bar { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #475569; font-weight: bold; }
+    .page-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    .page-btn { min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: #334155; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+    .page-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+    /* Modal nền trắng, chữ đơn giản, không icon */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-box { width: 100%; max-width: 440px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .modal-box.add-modal { max-width: 460px; }
+    .modal-head { padding: 12px 16px; background: #ffffff; border-bottom: 1px solid #e2e8f0; font-size: 15px; font-weight: bold; color: #0f172a; display: flex; align-items: center; justify-content: space-between; }
+    .modal-close { border: none; background: transparent; font-size: 18px; line-height: 1; color: #64748b; cursor: pointer; padding: 0 4px; }
+    .modal-close:hover { color: #0f172a; }
+
+    .tab-bar { display: flex; border-bottom: 1px solid #e2e8f0; background: #ffffff; padding: 0 16px; gap: 18px; }
+    .tab-btn { border: none; background: transparent; padding: 11px 2px; font-size: 13px; font-weight: bold; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab-btn.active { color: #2563eb; border-bottom-color: #2563eb; }
+
+    .modal-body { padding: 16px; background: #ffffff; font-size: 13.5px; line-height: 1.55; color: #0f172a; white-space: pre-line; }
+    .modal-body.form-mode { white-space: normal; }
+    .modal-foot { padding: 12px 16px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .modal-btn { padding: 7px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .modal-btn:hover { background: #f8fafc; }
+    .modal-btn.ok { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .modal-btn.ok:hover { background: #1d4ed8; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: bold; color: #334155; }
+    .field input, .field select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #0f172a; background: #fff; }
+    .field input::placeholder { color: #94a3b8; }
+
+    .file-picker-row { display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #fff; }
+    .file-picker-btn { padding: 8px 12px; border: none; border-right: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; font-size: 12.5px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .file-picker-btn:hover { background: #e2e8f0; }
+    .file-picker-name { padding: 8px 10px; font-size: 12.5px; color: #64748b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+
+    .template-note { font-size: 12px; font-style: italic; color: #64748b; margin-top: 2px; }
+    .template-link { color: #2563eb; text-decoration: none; font-weight: bold; cursor: pointer; background: none; border: none; padding: 0; font-size: 12px; }
+    .template-link:hover { text-decoration: underline; }
+
+    .import-summary { font-size: 12px; font-weight: bold; color: #1e3a8a; margin-top: 8px; }
+    .import-error { font-size: 12px; font-weight: bold; color: #b91c1c; margin-top: 6px; }
+    .import-preview { max-height: 140px; overflow: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 8px; }
+    .import-preview table { min-width: 100%; font-size: 11.5px; }
+
+    @media (max-width: 820px) {
+      .dashboard-shell { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-title">C&T Academy</div>
+          <div class="brand-sub">Cổng hỗ trợ giáo viên</div>
+        </div>
+        <nav class="nav-list" aria-label="Thanh dashboard giáo viên">
+          <a href="nhom-hoc-phan.html" class="nav-link">Nhóm học phần</a>
+          <a href="cau-hoi.html" class="nav-link">Câu hỏi</a>
+          <a href="nguoi-dung.html" class="nav-link active">Người dùng</a>
+          <a href="mon-hoc.html" class="nav-link">Môn học</a>
+          <a href="phan-cong.html" class="nav-link">Phân công</a>
+          <a href="de-kiem-tra.html" class="nav-link">Đề kiểm tra</a>
+          <a href="thong-bao.html" class="nav-link">Thông báo</a>
+          <a href="danh-sach-da-thi.html" class="nav-link">Danh sách đã thi</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="teacher-chip" id="teacherChip">Giáo viên: Chế độ xem trước</div>
+        <a href="teacher.html" class="back-dash-link">← Về Dashboard giáo viên</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <section class="card">
+        <div class="card-header">
+          <h1 class="card-title">Tất cả người dùng</h1>
+          <div class="header-actions">
+            <button type="button" class="btn-light" onclick="reloadAllData()">Đồng bộ Nhóm học phần</button>
+            <button type="button" class="btn-light" onclick="resetLecturers()">Khôi phục GV mẫu</button>
+            <button type="button" class="btn-primary" onclick="openUserFormModal(null, 'manual')">THÊM NGƯỜI DÙNG</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <select id="courseFilter" class="filter-select" onchange="onFilterChange()">
+            <option value="ALL">Tất cả nhóm học phần</option>
+          </select>
+          <select id="roleFilter" class="filter-select" onchange="onFilterChange()">
+            <option value="ALL">Tất cả</option>
+            <option value="Giảng viên">Giảng viên</option>
+            <option value="Sinh viên">Sinh viên</option>
+          </select>
+          <input type="search" id="searchInput" class="search-input" placeholder="Tìm kiếm người dùng..." oninput="onFilterChange()" />
+        </div>
+
+        <div id="statusMsg" class="status-note"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:115px;">MSSV / Mã</th>
+                <th>Họ và tên</th>
+                <th style="width:85px;">Giới tính</th>
+                <th style="width:205px;">Nhóm học phần / Bộ môn</th>
+                <th style="width:105px;">Nhóm quyền</th>
+                <th style="width:110px;">Trạng thái</th>
+                <th style="width:120px;">Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="footer-bar">
+          <div id="pageInfo">Trang 1 / 1</div>
+          <div id="pageButtons" class="page-btns"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bảng xác nhận màu trắng, chữ đơn giản, không icon -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="confirmTitle" class="modal-head">Xác nhận</div>
+      <div id="confirmMessage" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" id="confirmCancelBtn" class="modal-btn">Hủy</button>
+        <button type="button" id="confirmOkBtn" class="modal-btn ok">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm người dùng (2 tab: Thêm thủ công | Thêm từ file) -->
+  <div id="userFormModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box add-modal">
+      <div class="modal-head">
+        <span id="userFormTitle">Thêm người dùng</span>
+        <button type="button" class="modal-close" onclick="closeUserFormModal()" aria-label="Đóng">×</button>
+      </div>
+
+      <div id="addTabBar" class="tab-bar">
+        <button type="button" id="tabManualBtn" class="tab-btn active" onclick="switchAddTab('manual')">Thêm thủ công</button>
+        <button type="button" id="tabFileBtn" class="tab-btn" onclick="switchAddTab('file')">Thêm từ file</button>
+      </div>
+
+      <!-- Tab 1: Thêm thủ công / Sửa -->
+      <form id="userForm" onsubmit="saveUserForm(event)">
+        <div class="modal-body form-mode">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fCode">MSSV / Mã GV</label>
+              <input type="text" id="fCode" required />
+            </div>
+            <div class="field">
+              <label for="fGender">Giới tính</label>
+              <select id="fGender">
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fName">Họ và tên</label>
+              <input type="text" id="fName" required />
+            </div>
+            <div class="field full">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" required />
+            </div>
+            <div class="field">
+              <label for="fGroup">Nhóm học phần / Bộ môn</label>
+              <input type="text" id="fGroup" placeholder="VD: CPP101 · Nhóm 1 hoặc BM CNTT" required />
+            </div>
+            <div class="field">
+              <label for="fRole">Nhóm quyền</label>
+              <select id="fRole">
+                <option value="Giảng viên">Giảng viên</option>
+                <option value="Sinh viên">Sinh viên</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="modal-btn" onclick="closeUserFormModal()">Hủy</button>
+          <button type="submit" class="modal-btn ok">Lưu</button>
+        </div>
+      </form>
+
+      <!-- Tab 2: Thêm từ file (giống bố cục ảnh mẫu) -->
+      <div id="fileImportPanel" style="display:none;">
+        <div class="modal-body form-mode">
+          <div class="field">
+            <label for="importPassword">Mật khẩu</label>
+            <input type="password" id="importPassword" placeholder="Nhập mật khẩu cho sinh viên!" />
+          </div>
+
+          <div class="field">
+            <label for="importFileInput">Nội dung</label>
+            <input type="file" id="importFileInput" accept=".csv,.txt,.json" style="display:none;" onchange="handleImportFileChange(event)" />
+            <div class="file-picker-row">
+              <button type="button" class="file-picker-btn" onclick="document.getElementById('importFileInput').click()">Choose File</button>
+              <span id="importFileName" class="file-picker-name">No file chosen</span>
+            </div>
+            <div class="template-note">
+              Vui lòng soạn người dùng theo đúng định dạng.
+              <button type="button" class="template-link" onclick="downloadSampleCsv()">Tải về file mẫu</button>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:6px;">
+            <div class="field">
+              <label for="importDefaultRole">Quyền mặc định</label>
+              <select id="importDefaultRole" onchange="reparseImportFile()">
+                <option value="Sinh viên">Sinh viên</option>
+                <option value="Giảng viên">Giảng viên</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="importDefaultGroup">Nhóm mặc định</label>
+              <input type="text" id="importDefaultGroup" placeholder="VD: CPP101 · Nhóm 1" oninput="reparseImportFile()" />
+            </div>
+          </div>
+
+          <div id="importSummary" class="import-summary"></div>
+          <div id="importError" class="import-error"></div>
+
+          <div id="importPreviewWrap" class="import-preview" style="display:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Họ và tên</th>
+                  <th>Nhóm / Bộ môn</th>
+                  <th>Quyền</th>
+                </tr>
+              </thead>
+              <tbody id="importPreviewBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="importConfirmBtn" class="modal-btn ok" onclick="applyImportedUsers()" disabled>↑ THÊM VÀO HỆ THỐNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COURSE_GROUPS_V4_KEY = 'ct_academy_course_groups_v4';
+    const STUDENTS_V3_KEY = 'ct_school_students_v3';
+    const LECTURERS_KEY = 'ct_academy_lecturers_v1';
+    const ASSIGNMENTS_KEY = 'ct_assignments_v1';
+    const SUBJECTS_KEY = 'ct_subjects_v1';
+    const LECTURERS_CHANNEL_NAME = 'ct_academy_sync_channel';
+    const syncChannel = (typeof BroadcastChannel !== 'undefined')
+      ? new BroadcastChannel(LECTURERS_CHANNEL_NAME)
+      : null;
+    const PAGE_SIZE = 8;
+
+    const DEFAULT_LECTURERS = [
+      { code: 'GV001', name: 'TS. Nguyễn Thanh Sang', email: 'sang.nt@ctacademy.edu.vn', gender: 'Nam', groupLabel: 'BM Lập trình C/C++ & OOP', role: 'Giảng viên', status: 'Hoạt động' },
+      { code: 'GV002', name: 'ThS. Trần Minh Hoàng', email: 'hoang.tm@ctacademy.edu.vn', gender: 'Nam', groupLabel: 'BM Thiết kế Web', role: 'Giảng viên', status: 'Hoạt động' },
+      { code: 'GV003', name: 'ThS. Lê Thị Thu Hà', email: 'ha.ltt@ctacademy.edu.vn', gender: 'Nữ', groupLabel: 'BM Mạng máy tính', role: 'Giảng viên', status: 'Hoạt động' },
+      { code: 'GV004', name: 'TS. Phạm Quốc Bảo', email: 'bao.pq@ctacademy.edu.vn', gender: 'Nam', groupLabel: 'BM Cơ sở dữ liệu', role: 'Giảng viên', status: 'Hoạt động' },
+      { code: 'GV005', name: 'ThS. Đỗ Ngọc Mai', email: 'mai.dn@ctacademy.edu.vn', gender: 'Nữ', groupLabel: 'BM An toàn thông tin', role: 'Giảng viên', status: 'Hoạt động' },
+      { code: 'GV006', name: 'ThS. Vũ Đức Anh', email: 'anh.vd@ctacademy.edu.vn', gender: 'Nam', groupLabel: 'BM Khoa học dữ liệu', role: 'Giảng viên', status: 'Hoạt động' }
+    ];
+
+    let users = [];
+    let currentPage = 1;
+    let editingKey = null;
+    let pendingConfirmFn = null;
+    let lastImportedRawText = '';
+    let lastImportedFileName = '';
+    let parsedImportRows = [];
+
+    function loadLecturers() {
+      try {
+        const raw = localStorage.getItem(LECTURERS_KEY);
+        if (!raw) {
+          localStorage.setItem(LECTURERS_KEY, JSON.stringify(DEFAULT_LECTURERS));
+          return DEFAULT_LECTURERS.slice();
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_LECTURERS.slice();
+      } catch (e) {
+        return DEFAULT_LECTURERS.slice();
+      }
+    }
+    function getDefaultSubjectsForSync() {
+      try {
+        const raw = localStorage.getItem(SUBJECTS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(list) && list.length) {
+          return list.map(function (s) {
+            return { code: String(s.code || ''), name: String(s.name || '') };
+          }).filter(function (s) { return s.code && s.name; });
+        }
+      } catch (e) {}
+      return [
+        { code: '841059', name: 'Lập trình hướng đối tượng' },
+        { code: '841107', name: 'Lập trình Java' },
+        { code: '841464', name: 'Lập trình web và ứng dụng nâng cao' }
+      ];
+    }
+
+    function syncAssignmentsWithLecturers(lecturersList) {
+      try {
+        const activeLecturers = (lecturersList || []).filter(function (g) {
+          return g && g.role === 'Giảng viên' && g.status !== 'Ngừng hoạt động' && g.code && g.name;
+        });
+        const byCode = new Map(activeLecturers.map(function (g) { return [String(g.code).trim(), g]; }));
+
+        let currentAssignments = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(ASSIGNMENTS_KEY) || '[]');
+          if (Array.isArray(parsed)) currentAssignments = parsed;
+        } catch (e) {}
+
+        const kept = currentAssignments
+          .filter(function (a) { return a && byCode.has(String(a.lecturerCode || '').trim()); })
+          .map(function (a) {
+            const gv = byCode.get(String(a.lecturerCode).trim());
+            return Object.assign({}, a, { lecturerCode: gv.code, lecturer: gv.name });
+          });
+
+        const subjects = getDefaultSubjectsForSync();
+        const fallbackSub = subjects[0] || { code: '841464', name: 'Lập trình web và ứng dụng nâng cao' };
+        const existingCodes = new Set(kept.map(function (a) { return String(a.lecturerCode).trim(); }));
+        let maxId = kept.reduce(function (m, a) { return Math.max(m, Number(a.id) || 0); }, 0);
+
+        activeLecturers.forEach(function (gv, idx) {
+          if (!existingCodes.has(gv.code)) {
+            const sub = subjects[idx % subjects.length] || fallbackSub;
+            kept.push({ id: ++maxId, lecturerCode: gv.code, lecturer: gv.name, code: sub.code, subject: sub.name });
+          }
+        });
+
+        localStorage.setItem(ASSIGNMENTS_KEY, JSON.stringify(kept));
+        if (syncChannel) {
+          syncChannel.postMessage({ type: 'lecturers_synced', lecturers: activeLecturers, assignments: kept });
+        }
+      } catch (e) {}
+    }
+
+    function saveLecturers() {
+  try {
+    const list = users
+      .filter(function (u) { return u.role === 'Giảng viên'; })
+      .map(function (u) {
+        return {
+          code: u.code,
+          name: u.name,
+          email: u.email,
+          gender: u.gender || 'Nam',
+          groupLabel: u.groupLabel || 'Bộ môn',
+          role: 'Giảng viên',
+          status: u.status || 'Hoạt động'
+        };
+      });
+    localStorage.setItem(LECTURERS_KEY, JSON.stringify(list));
+    syncAssignmentsWithLecturers(list);
+    window.dispatchEvent(new CustomEvent(LECTURERS_UPDATED_EVENT, { detail: list }));
+  } catch (e) {}
+}
+
+    function readStudentsFromCourseGroups() {
+      const list = [];
+      try {
+        const raw = localStorage.getItem(COURSE_GROUPS_V4_KEY);
+        const groups = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(groups) && groups.length) {
+          groups.forEach(function (g) {
+            const groupTag = (g.code || g.course || '') + (g.name ? (' · ' + g.name) : '');
+            const studs = Array.isArray(g.students) ? g.students : [];
+            studs.forEach(function (st, idx) {
+              list.push({
+                key: 'SV::' + (g.code || g.name || 'G') + '::' + (st.mssv || idx),
+                code: String(st.mssv || ''),
+                name: String(st.name || ''),
+                email: String(st.email || ((st.mssv || 'sv') + '@ctacademy.edu.vn')),
+                gender: String(st.gender || 'Nam'),
+                groupLabel: groupTag || 'Nhóm học phần',
+                role: 'Sinh viên',
+                status: 'Hoạt động'
+              });
+            });
+          });
+          if (list.length) return list;
+        }
+      } catch (e) {}
+
+      try {
+        const rawV3 = localStorage.getItem(STUDENTS_V3_KEY);
+        const studsV3 = rawV3 ? JSON.parse(rawV3) : [];
+        if (Array.isArray(studsV3) && studsV3.length) {
+          return studsV3.map(function (st, idx) {
+            return {
+              key: 'SV::' + (st.groupCode || st.subject || 'G') + '::' + (st.mssv || idx),
+              code: String(st.mssv || ''),
+              name: String(st.name || ''),
+              email: String(st.email || ((st.mssv || 'sv') + '@ctacademy.edu.vn')),
+              gender: String(st.gender || 'Nam'),
+              groupLabel: (st.groupCode || st.courseLabel || st.subject || '') + (st.groupName ? (' · ' + st.groupName) : ''),
+              role: 'Sinh viên',
+              status: 'Hoạt động'
+            };
+          });
+        }
+      } catch (e) {}
+
+      return [];
+    }
+
+    function readAllUsers() {
+      const lecturers = loadLecturers().map(function (gv, idx) {
+        return Object.assign({ key: 'GV::' + (gv.code || idx) + '::' + idx }, gv, { role: 'Giảng viên' });
+      });
+      const students = readStudentsFromCourseGroups();
+      return lecturers.concat(students);
+    }
+
+    function writeBackToCourseGroups() {
+      try {
+        const raw = localStorage.getItem(COURSE_GROUPS_V4_KEY);
+        const groups = raw ? JSON.parse(raw) : [];
+        const studentUsers = users.filter(function (u) { return u.role === 'Sinh viên'; });
+
+        if (Array.isArray(groups) && groups.length) {
+          const groupMap = new Map();
+          const updated = groups.map(function (g) {
+            const groupTag = (g.code || g.course || '') + (g.name ? (' · ' + g.name) : '');
+            groupMap.set(groupTag, true);
+            const studs = studentUsers
+              .filter(function (u) { return u.groupLabel === groupTag; })
+              .map(function (u) { return { mssv: u.code, name: u.name, gender: u.gender, email: u.email }; });
+            return Object.assign({}, g, { students: studs });
+          });
+
+          const extraGroups = new Map();
+          studentUsers.forEach(function (u) {
+            if (!u.groupLabel || groupMap.has(u.groupLabel)) return;
+            if (!extraGroups.has(u.groupLabel)) {
+              const parts = u.groupLabel.split('·').map(function (s) { return s.trim(); });
+              extraGroups.set(u.groupLabel, {
+                code: parts[0] || 'SUB',
+                course: parts[0] || 'Học phần',
+                name: parts[1] || 'Nhóm 1',
+                students: []
+              });
+            }
+            extraGroups.get(u.groupLabel).students.push({
+              mssv: u.code,
+              name: u.name,
+              gender: u.gender,
+              email: u.email
+            });
+          });
+          extraGroups.forEach(function (val) { updated.push(val); });
+          localStorage.setItem(COURSE_GROUPS_V4_KEY, JSON.stringify(updated));
+        }
+
+        const v3Payload = studentUsers.map(function (u) {
+          const parts = String(u.groupLabel || '').split('·').map(function (s) { return s.trim(); });
+          return {
+            mssv: u.code,
+            name: u.name,
+            email: u.email,
+            gender: u.gender || 'Nam',
+            groupCode: parts[0] || '',
+            groupName: parts[1] || 'Nhóm 1',
+            subject: parts[0] || u.groupLabel || ''
+          };
+        });
+        localStorage.setItem(STUDENTS_V3_KEY, JSON.stringify(v3Payload));
+      } catch (e) {}
+    }
+
+    function setStatusMsg(msg) {
+      document.getElementById('statusMsg').textContent = msg || '';
+    }
+
+    function openConfirm(title, message, okText, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmOkBtn').textContent = okText || 'Đồng ý';
+      pendingConfirmFn = onConfirm;
+      document.getElementById('confirmModal').classList.add('show');
+    }
+
+    function closeConfirm() {
+      pendingConfirmFn = null;
+      document.getElementById('confirmModal').classList.remove('show');
+    }
+
+    document.getElementById('confirmCancelBtn').onclick = closeConfirm;
+    document.getElementById('confirmOkBtn').onclick = function () {
+      const fn = pendingConfirmFn;
+      closeConfirm();
+      if (typeof fn === 'function') fn();
+    };
+
+    function getInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/);
+      if (!parts.length) return 'U';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[parts.length - 2][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderTeacherChip() {
+      try {
+        const s = JSON.parse(localStorage.getItem('ct_academy_session') || 'null');
+        if (s && s.user) document.getElementById('teacherChip').textContent = 'Giáo viên: ' + s.user;
+      } catch (e) {}
+    }
+
+    function populateCourseFilter() {
+      const sel = document.getElementById('courseFilter');
+      const prev = sel.value || 'ALL';
+      const labels = Array.from(new Set(users.map(function (u) { return u.groupLabel; }).filter(Boolean)));
+      sel.innerHTML = '<option value="ALL">Tất cả nhóm học phần / bộ môn</option>';
+      labels.forEach(function (lbl) {
+        const opt = document.createElement('option');
+        opt.value = lbl;
+        opt.textContent = lbl;
+        sel.appendChild(opt);
+      });
+      if (Array.from(sel.options).some(function (o) { return o.value === prev; })) sel.value = prev;
+      else sel.value = 'ALL';
+    }
+
+    function reloadAllData() {
+      users = readAllUsers();
+      currentPage = 1;
+      populateCourseFilter();
+      renderTable();
+      const gvCount = users.filter(function (u) { return u.role === 'Giảng viên'; }).length;
+      const svCount = users.filter(function (u) { return u.role === 'Sinh viên'; }).length;
+      setStatusMsg('Đã đồng bộ ' + gvCount + ' giảng viên và ' + svCount + ' sinh viên.');
+    }
+
+    function resetLecturers() {
+      openConfirm(
+        'Khôi phục danh sách giảng viên mẫu',
+        'Bạn có chắc chắn muốn khôi phục 6 giảng viên giả lập ban đầu không?',
+        'Khôi phục',
+        function () {
+          try { localStorage.setItem(LECTURERS_KEY, JSON.stringify(DEFAULT_LECTURERS)); } catch (e) {}
+          reloadAllData();
+          setStatusMsg('Đã khôi phục 6 giảng viên mẫu.');
+        }
+      );
+    }
+
+    function onFilterChange() {
+      currentPage = 1;
+      renderTable();
+    }
+
+    function switchAddTab(tab) {
+      const isManual = tab === 'manual';
+      document.getElementById('tabManualBtn').classList.toggle('active', isManual);
+      document.getElementById('tabFileBtn').classList.toggle('active', !isManual);
+      document.getElementById('userForm').style.display = isManual ? 'block' : 'none';
+      document.getElementById('fileImportPanel').style.display = isManual ? 'none' : 'block';
+    }
+
+    function openUserFormModal(key, initialTab) {
+      editingKey = key || null;
+      const title = document.getElementById('userFormTitle');
+      const tabBar = document.getElementById('addTabBar');
+
+      if (editingKey) {
+        const u = users.find(function (item) { return item.key === editingKey; });
+        if (!u) return;
+        title.textContent = 'Cập nhật người dùng';
+        tabBar.style.display = 'none';
+        switchAddTab('manual');
+        document.getElementById('fCode').value = u.code;
+        document.getElementById('fName').value = u.name;
+        document.getElementById('fEmail').value = u.email;
+        document.getElementById('fGender').value = u.gender || 'Nam';
+        document.getElementById('fGroup').value = u.groupLabel || '';
+        document.getElementById('fRole').value = u.role || 'Sinh viên';
+      } else {
+        title.textContent = 'Thêm người dùng';
+        tabBar.style.display = 'flex';
+        document.getElementById('userForm').reset();
+        const currentCourse = document.getElementById('courseFilter').value;
+        const defaultGroup = (currentCourse && currentCourse !== 'ALL') ? currentCourse : 'CPP101 · Nhóm 1';
+        document.getElementById('fGroup').value = defaultGroup;
+
+        // Reset tab file
+        lastImportedRawText = '';
+        lastImportedFileName = '';
+        parsedImportRows = [];
+        document.getElementById('importPassword').value = '';
+        document.getElementById('importFileInput').value = '';
+        document.getElementById('importFileName').textContent = 'No file chosen';
+        document.getElementById('importDefaultGroup').value = defaultGroup;
+        document.getElementById('importSummary').textContent = '';
+        document.getElementById('importError').textContent = '';
+        document.getElementById('importPreviewWrap').style.display = 'none';
+        document.getElementById('importPreviewBody').innerHTML = '';
+        document.getElementById('importConfirmBtn').disabled = true;
+
+        switchAddTab(initialTab || 'manual');
+      }
+      document.getElementById('userFormModal').classList.add('show');
+    }
+
+    function closeUserFormModal() {
+      editingKey = null;
+      document.getElementById('userFormModal').classList.remove('show');
+    }
+
+    function saveUserForm(e) {
+      e.preventDefault();
+      const role = document.getElementById('fRole').value;
+      const code = document.getElementById('fCode').value.trim();
+      const record = {
+        key: editingKey || ((role === 'Giảng viên' ? 'GV::' : 'SV::') + code + '::' + Date.now()),
+        code: code,
+        name: document.getElementById('fName').value.trim(),
+        email: document.getElementById('fEmail').value.trim(),
+        gender: document.getElementById('fGender').value,
+        groupLabel: document.getElementById('fGroup').value.trim(),
+        role: role,
+        status: 'Hoạt động'
+      };
+      if (editingKey) {
+        users = users.map(function (u) { return u.key === editingKey ? record : u; });
+        setStatusMsg('Đã cập nhật người dùng.');
+      } else {
+        users.unshift(record);
+        currentPage = 1;
+        setStatusMsg('Đã thêm người dùng mới.');
+      }
+      saveLecturers();
+      writeBackToCourseGroups();
+      closeUserFormModal();
+      populateCourseFilter();
+      renderTable();
+    }
+
+    function deleteUser(key) {
+      const u = users.find(function (item) { return item.key === key; });
+      const label = u ? (u.name + ' (' + u.code + ')') : key;
+      openConfirm(
+        'Xác nhận xóa người dùng',
+        'Bạn có chắc chắn muốn xóa người dùng này không?\n' + label,
+        'Xóa',
+        function () {
+          users = users.filter(function (item) { return item.key !== key; });
+          saveLecturers();
+          writeBackToCourseGroups();
+          populateCourseFilter();
+          renderTable();
+          setStatusMsg('Đã xóa người dùng.');
+        }
+      );
+    }
+
+    
+    function downloadSampleCsv() {
+      const sample = [
+        'code,name,email,gender,groupLabel,role,status',
+        '24011001,Nguyễn Văn An,an.nv@ctacademy.edu.vn,Nam,CPP101 · Nhóm 1,Sinh viên,Hoạt động',
+        '24011002,Trần Thị Bình,binh.tt@ctacademy.edu.vn,Nữ,CPP101 · Nhóm 1,Sinh viên,Hoạt động',
+        'GV099,ThS. Lê Minh Khoa,khoa.lm@ctacademy.edu.vn,Nam,BM Công nghệ thông tin,Giảng viên,Hoạt động'
+      ].join('\n');
+      const blob = new Blob(['\ufeff' + sample], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'danhsachsv.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleImportFileChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      lastImportedFileName = file.name || '';
+      document.getElementById('importFileName').textContent = lastImportedFileName;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        lastImportedRawText = String(ev.target.result || '');
+        reparseImportFile();
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function detectDelimiter(headerLine) {
+      const tabCnt = (headerLine.match(/\t/g) || []).length;
+      const semiCnt = (headerLine.match(/;/g) || []).length;
+      const commaCnt = (headerLine.match(/,/g) || []).length;
+      if (tabCnt >= semiCnt && tabCnt >= commaCnt && tabCnt > 0) return '\t';
+      if (semiCnt >= commaCnt && semiCnt > 0) return ';';
+      return ',';
+    }
+
+    function splitDelimitedLine(line, delim) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === delim && !inQuotes) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function normalizeRole(val, fallback) {
+      const v = String(val || '').trim().toLowerCase();
+      if (v.indexOf('giảng') !== -1 || v === 'gv' || v === 'teacher' || v === 'lecturer') return 'Giảng viên';
+      if (v.indexOf('sinh') !== -1 || v === 'sv' || v === 'student') return 'Sinh viên';
+      return fallback;
+    }
+
+    function normalizeGender(val) {
+      const v = String(val || '').trim().toLowerCase();
+      if (v === 'nữ' || v === 'nu' || v === 'female' || v === 'f') return 'Nữ';
+      return 'Nam';
+    }
+
+    function normalizeRecord(rawObj, defaultRole, defaultGroup) {
+      const code = String(rawObj.code || rawObj.mssv || rawObj.ma || rawObj.id || '').trim();
+      const name = String(rawObj.name || rawObj.hoten || rawObj.fullname || rawObj['họ và tên'] || '').trim();
+      if (!code || !name) return null;
+      const role = normalizeRole(rawObj.role || rawObj.nhomquyen || rawObj['nhóm quyền'], defaultRole);
+      const groupLabel = String(
+        rawObj.groupLabel || rawObj.grouplabel || rawObj.group || rawObj.course || rawObj.subject || rawObj.department || defaultGroup || 'Nhóm học phần'
+      ).trim();
+      const email = String(rawObj.email || '').trim() || (code.toLowerCase() + '@ctacademy.edu.vn');
+      const gender = normalizeGender(rawObj.gender || rawObj.gioitinh || rawObj['giới tính']);
+      const status = String(rawObj.status || rawObj.trangthai || 'Hoạt động').trim() || 'Hoạt động';
+
+      return {
+        key: (role === 'Giảng viên' ? 'GV::' : 'SV::') + code + '::' + groupLabel,
+        code: code,
+        name: name,
+        email: email,
+        gender: gender,
+        groupLabel: groupLabel,
+        role: role,
+        status: status
+      };
+    }
+
+    function parseImportContent(text, fileName, defaultRole, defaultGroup) {
+      const clean = String(text || '').replace(/^\ufeff/, '').trim();
+      if (!clean) return { rows: [], error: 'File rỗng.' };
+
+      const isJson = /\.json$/i.test(fileName) || clean.startsWith('[') || clean.startsWith('{');
+      if (isJson) {
+        try {
+          const parsed = JSON.parse(clean);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.users) ? parsed.users : []);
+          const rows = arr.map(function (item) { return normalizeRecord(item || {}, defaultRole, defaultGroup); }).filter(Boolean);
+          if (!rows.length) return { rows: [], error: 'Không đọc được bản ghi hợp lệ.' };
+          return { rows: rows, error: '' };
+        } catch (err) {
+          return { rows: [], error: 'File JSON không hợp lệ: ' + err.message };
+        }
+      }
+
+      const lines = clean.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      if (lines.length < 2) return { rows: [], error: 'File cần có dòng tiêu đề và ít nhất 1 dòng dữ liệu.' };
+
+      const delim = detectDelimiter(lines[0]);
+      const headers = splitDelimitedLine(lines[0], delim).map(function (h) { return h.toLowerCase().replace(/\s+/g, ''); });
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitDelimitedLine(lines[i], delim);
+        if (!cols.some(Boolean)) continue;
+        const obj = {};
+        headers.forEach(function (h, idx) { obj[h] = cols[idx] || ''; });
+        if (!obj.code && !obj.mssv && cols.length >= 2) {
+          obj.code = cols[0]; obj.name = cols[1]; obj.email = cols[2] || '';
+          obj.gender = cols[3] || ''; obj.groupLabel = cols[4] || ''; obj.role = cols[5] || '';
+        }
+        const rec = normalizeRecord(obj, defaultRole, defaultGroup);
+        if (rec) rows.push(rec);
+      }
+      if (!rows.length) return { rows: [], error: 'Không có dòng hợp lệ.' };
+      return { rows: rows, error: '' };
+    }
+
+    function reparseImportFile() {
+      if (!lastImportedRawText) return;
+      const defaultRole = document.getElementById('importDefaultRole').value;
+      const defaultGroup = document.getElementById('importDefaultGroup').value.trim() || 'Nhóm học phần';
+      const result = parseImportContent(lastImportedRawText, lastImportedFileName, defaultRole, defaultGroup);
+      parsedImportRows = result.rows;
+      document.getElementById('importError').textContent = result.error || '';
+
+      if (!result.rows.length) {
+        document.getElementById('importSummary').textContent = '';
+        document.getElementById('importPreviewWrap').style.display = 'none';
+        document.getElementById('importConfirmBtn').disabled = true;
+        return;
+      }
+
+      document.getElementById('importSummary').textContent = 'Sẵn sàng nhập ' + result.rows.length + ' người dùng.';
+      const tbody = document.getElementById('importPreviewBody');
+      tbody.innerHTML = '';
+      result.rows.slice(0, 8).forEach(function (r) {
+        const tr = document.createElement('tr');
+        [r.code, r.name, r.groupLabel, r.role].forEach(function (val) {
+          const td = document.createElement('td');
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      document.getElementById('importPreviewWrap').style.display = 'block';
+      document.getElementById('importConfirmBtn').disabled = false;
+    }
+
+    function applyImportedUsers() {
+      if (!parsedImportRows.length) return;
+      const indexByKey = new Map();
+      users.forEach(function (u, i) { indexByKey.set(u.key, i); });
+
+      let added = 0;
+      let updated = 0;
+      parsedImportRows.forEach(function (rec) {
+        if (indexByKey.has(rec.key)) {
+          const idx = indexByKey.get(rec.key);
+          users[idx] = Object.assign({}, users[idx], rec);
+          updated++;
+        } else {
+          users.unshift(Object.assign({}, rec, { key: rec.key + '::' + Date.now() + '::' + added }));
+          added++;
+        }
+      });
+
+      saveLecturers();
+      writeBackToCourseGroups();
+      populateCourseFilter();
+      currentPage = 1;
+      renderTable();
+      closeUserFormModal();
+      setStatusMsg('Đã thêm ' + added + ' và cập nhật ' + updated + ' người dùng từ file.');
+    }
+
+    /* ==================== RENDER BẢNG ==================== */
+    function renderTable() {
+      const course = document.getElementById('courseFilter').value;
+      const role = document.getElementById('roleFilter').value;
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = users.filter(function (u) {
+        const okCourse = course === 'ALL' || u.groupLabel === course;
+        const okRole = role === 'ALL' || u.role === role;
+        const blob = (u.code + ' ' + u.name + ' ' + u.email + ' ' + u.groupLabel + ' ' + u.role).toLowerCase();
+        return okCourse && okRole && (!kw || blob.indexOf(kw) !== -1);
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const items = filtered.slice(start, start + PAGE_SIZE);
+      const tbody = document.getElementById('userTableBody');
+      tbody.innerHTML = '';
+
+      if (!items.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 7;
+        td.style.textAlign = 'center';
+        td.style.padding = '24px';
+        td.style.color = '#64748b';
+        td.textContent = 'Không có người dùng phù hợp.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      } else {
+        items.forEach(function (u) {
+          const tr = document.createElement('tr');
+          function cell(text) {
+            const td = document.createElement('td');
+            td.textContent = text;
+            return td;
+          }
+
+          tr.appendChild(cell(u.code));
+
+          const tdUser = document.createElement('td');
+          const wrap = document.createElement('div');
+          wrap.className = 'user-cell';
+          const avatar = document.createElement('div');
+          avatar.className = 'avatar-circle' + (u.role === 'Giảng viên' ? ' lecturer' : '');
+          avatar.textContent = getInitials(u.name);
+          const info = document.createElement('div');
+          const nameEl = document.createElement('div');
+          nameEl.className = 'user-name';
+          nameEl.textContent = u.name;
+          const emailEl = document.createElement('div');
+          emailEl.className = 'user-email';
+          emailEl.textContent = u.email;
+          info.appendChild(nameEl);
+          info.appendChild(emailEl);
+          wrap.appendChild(avatar);
+          wrap.appendChild(info);
+          tdUser.appendChild(wrap);
+          tr.appendChild(tdUser);
+
+          tr.appendChild(cell(u.gender));
+          tr.appendChild(cell(u.groupLabel));
+          tr.appendChild(cell(u.role));
+
+          const tdStatus = document.createElement('td');
+          const pill = document.createElement('span');
+          pill.className = 'status-pill';
+          pill.textContent = u.status;
+          tdStatus.appendChild(pill);
+          tr.appendChild(tdStatus);
+
+          const tdAct = document.createElement('td');
+          const actWrap = document.createElement('div');
+          actWrap.className = 'action-btns';
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn-act';
+          editBtn.textContent = 'Sửa';
+          editBtn.onclick = function () { openUserFormModal(u.key, 'manual'); };
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-act del';
+          delBtn.textContent = 'Xóa';
+          delBtn.onclick = function () { deleteUser(u.key); };
+          actWrap.appendChild(editBtn);
+          actWrap.appendChild(delBtn);
+          tdAct.appendChild(actWrap);
+          tr.appendChild(tdAct);
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      const showFrom = filtered.length ? start + 1 : 0;
+      const showTo = Math.min(filtered.length, start + items.length);
+      document.getElementById('pageInfo').textContent = 'Trang ' + currentPage + ' / ' + totalPages + ' (' + showFrom + '–' + showTo + ' / ' + filtered.length + ' người dùng)';
+
+      const pager = document.getElementById('pageButtons');
+      pager.innerHTML = '';
+      for (let p = 1; p <= totalPages; p++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'page-btn' + (p === currentPage ? ' active' : '');
+        btn.textContent = String(p);
+        btn.onclick = (function (pageNum) { return function () { currentPage = pageNum; renderTable(); }; })(p);
+        pager.appendChild(btn);
+      }
+    }
+
+    renderTeacherChip();
+    users = readAllUsers();
+    populateCourseFilter();
+    renderTable();
+  </script>
+</body>
+</html>
