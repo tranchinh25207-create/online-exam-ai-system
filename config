@@ -1,0 +1,12 @@
+<?php
+define("host_name", "localhost");
+define("db_user", "root");
+define("db_password", "");
+define("db_name", "ct_academy_online");
+define("app_path", "/online-exam-ai-system/");
+define("login_path", "http://localhost/online-exam-ai-system/login.html");
+
+define("storage_lecturers", "ct_academy_lecturers_v1");
+define("storage_assignments", "ct_assignments_v1");
+define("storage_subjects", "ct_subjects_v1");
+define("sync_channel", "ct_academy_sync_channel");
