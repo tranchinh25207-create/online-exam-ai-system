@@ -6,8 +6,7 @@ import { AssignmentController } from '../mvc/controllers/AssignmentController.js
 
 const { sentMessages } = installTestGlobals();
 
-// Seed danh sách giảng viên (có 1 người inactive để kiểm tra lọc cứng)
-writeStorage(CT_CONFIG.keys.lecturers, [
+writeStorage(CT_CONFIG.keys.lecturers,[
   { code: 'GV01', fullName: 'Nguyễn Văn A', status: 'active' },
   { code: 'GV02', fullName: 'Trần Thị B', status: 'inactive' }
 ]);
@@ -22,12 +21,10 @@ assert.deepEqual(
   ['GV01']
 );
 
-// Phân công lần đầu -> lưu & broadcast
 controller.assignSubject('GV01', 'INT2204');
 assert.equal(sentMessages.length, 1);
 assert.equal(sentMessages[0].data.type, 'assignments_updated');
 
-// Phân công trùng -> không ghi đè & không bắn thêm event
 controller.assignSubject('GV01', 'INT2204');
 assert.equal(sentMessages.length, 1);
 
