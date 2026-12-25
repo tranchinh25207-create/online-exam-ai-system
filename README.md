@@ -64,7 +64,8 @@
 <img width="1920" height="1080" alt="Ảnh chụp màn hình (391)" src="https://github.com/user-attachments/assets/7921e5d2-a05f-4e7d-a655-0d78929ac8c4" />
 
 ### Trang phân công
-<img width="1920" height="1080" alt="Ảnh chụp màn hình (392)" src="https://github.com/user-attachments/assets/70acc4b9-3437-4b1b-8386-c2f69bf8ca0a" />
+<img width="1920" height="1080" alt="Ảnh chụp màn hình (492)" src="https://github.com/user-attachments/assets/aff88ba2-bb4f-411e-a694-73c0da8e35e5" />
+
 
 ### Trang đề kiểm tra
 <img width="1920" height="1080" alt="Ảnh chụp màn hình (393)" src="https://github.com/user-attachments/assets/ad75754c-3577-454e-8815-44e8f5a64dba" />
