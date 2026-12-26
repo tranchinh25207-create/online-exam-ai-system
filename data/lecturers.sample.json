@@ -1,0 +1,4 @@
+[
+  { "code": "GV01", "fullName": "Nguyễn Văn Minh", "department": "CNTT", "status": "active" },
+  { "code": "GV02", "fullName": "Trần Thu Hà", "department": "An toàn thông tin", "status": "inactive" }
+]
