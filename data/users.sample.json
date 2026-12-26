@@ -1,0 +1,30 @@
+[
+  {
+    "code": "ADM01",
+    "fullName": "Quản trị hệ thống",
+    "email": "admin@vnu.edu.vn",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "code": "GV01",
+    "fullName": "Nguyễn Văn Minh",
+    "email": "minh.nv@vnu.edu.vn",
+    "role": "teacher",
+    "status": "active"
+  },
+  {
+    "code": "GV02",
+    "fullName": "Trần Thu Hà",
+    "email": "ha.tt@ctacademy.edu.vn",
+    "role": "teacher",
+    "status": "inactive"
+  },
+  {
+    "code": "SV202601",
+    "fullName": "Lê Hoàng Nam",
+    "email": "nam.lh@vnu.edu.vn",
+    "role": "student",
+    "status": "active"
+  }
+]
