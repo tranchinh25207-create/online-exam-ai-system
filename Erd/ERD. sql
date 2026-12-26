@@ -1,0 +1,160 @@
+USE master;
+GO
+
+IF DB_ID(N'online_exam') IS NOT NULL
+BEGIN
+    ALTER DATABASE online_exam SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE online_exam;
+END;
+GO
+
+CREATE DATABASE online_exam;
+GO
+
+USE online_exam;
+GO
+
+CREATE TABLE dbo.users (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    user_code NVARCHAR(30) NULL,
+    username NVARCHAR(50) NOT NULL UNIQUE,
+    password NVARCHAR(255) NOT NULL,
+    role NVARCHAR(20) NOT NULL,
+    full_name NVARCHAR(150) NULL,
+    email NVARCHAR(255) NULL,
+    status NVARCHAR(20) NOT NULL CONSTRAINT DF_users_status DEFAULT (N'active'),
+    google_sub NVARCHAR(128) NULL,
+    CONSTRAINT CK_users_role CHECK (role IN (N'student', N'lecturer', N'admin', N'proctor')),
+    CONSTRAINT CK_users_status CHECK (status IN (N'active', N'inactive', N'locked'))
+);
+
+CREATE TABLE dbo.subjects (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    code NVARCHAR(30) NOT NULL UNIQUE,
+    name NVARCHAR(200) NOT NULL,
+    credits TINYINT NOT NULL CONSTRAINT DF_subjects_credits DEFAULT (3),
+    CONSTRAINT CK_subjects_credits CHECK (credits BETWEEN 1 AND 15)
+);
+
+CREATE TABLE dbo.course_sections (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    subject_id BIGINT NOT NULL,
+    section_code NVARCHAR(40) NOT NULL,
+    semester NVARCHAR(20) NOT NULL,
+    lecturer_id BIGINT NULL,
+    CONSTRAINT UQ_section_semester UNIQUE (subject_id, section_code, semester),
+    CONSTRAINT FK_sections_subject FOREIGN KEY (subject_id) REFERENCES dbo.subjects(id),
+    CONSTRAINT FK_sections_lecturer FOREIGN KEY (lecturer_id) REFERENCES dbo.users(id)
+);
+
+CREATE TABLE dbo.exams (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    title NVARCHAR(255) NOT NULL,
+    duration INT NOT NULL,
+    status NVARCHAR(20) NOT NULL CONSTRAINT DF_exams_status DEFAULT (N'draft'),
+    opens_at DATETIME2(0) NULL,
+    closes_at DATETIME2(0) NULL,
+    subject_id BIGINT NULL,
+    section_id BIGINT NULL,
+    CONSTRAINT CK_exams_duration CHECK (duration > 0),
+    CONSTRAINT CK_exams_status CHECK (status IN (N'draft', N'published', N'closed')),
+    CONSTRAINT FK_exams_subject FOREIGN KEY (subject_id) REFERENCES dbo.subjects(id),
+    CONSTRAINT FK_exams_section FOREIGN KEY (section_id) REFERENCES dbo.course_sections(id)
+);
+
+CREATE TABLE dbo.questions (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    subject_id BIGINT NULL,
+    question_type NVARCHAR(20) NOT NULL CONSTRAINT DF_questions_type DEFAULT (N'single_choice'),
+    points DECIMAL(5,2) NOT NULL CONSTRAINT DF_questions_points DEFAULT (1.00),
+    content NVARCHAR(MAX) NOT NULL,
+    option_a NVARCHAR(1000) NOT NULL,
+    option_b NVARCHAR(1000) NOT NULL,
+    option_c NVARCHAR(1000) NOT NULL,
+    option_d NVARCHAR(1000) NOT NULL,
+    correct_answer CHAR(1) NOT NULL,
+    CONSTRAINT CK_questions_type CHECK (question_type IN (N'single_choice', N'multiple_choice')),
+    CONSTRAINT CK_questions_points CHECK (points > 0),
+    CONSTRAINT CK_questions_answer CHECK (correct_answer IN ('A', 'B', 'C', 'D')),
+    CONSTRAINT FK_questions_subject FOREIGN KEY (subject_id) REFERENCES dbo.subjects(id)
+);
+
+CREATE TABLE dbo.exam_questions (
+    exam_id BIGINT NOT NULL,
+    question_id BIGINT NOT NULL,
+    question_order INT NOT NULL,
+    CONSTRAINT PK_exam_questions PRIMARY KEY (exam_id, question_id),
+    CONSTRAINT FK_exam_questions_exam FOREIGN KEY (exam_id) REFERENCES dbo.exams(id) ON DELETE CASCADE,
+    CONSTRAINT FK_exam_questions_question FOREIGN KEY (question_id) REFERENCES dbo.questions(id),
+    CONSTRAINT UQ_exam_question_order UNIQUE (exam_id, question_order),
+    CONSTRAINT CK_exam_question_order CHECK (question_order > 0)
+);
+
+CREATE TABLE dbo.attempts (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    student_id BIGINT NOT NULL,
+    exam_id BIGINT NOT NULL,
+    submitted_at DATETIME2 NULL,
+    score DECIMAL(5,2) NULL,
+    status NVARCHAR(30) NOT NULL CONSTRAINT DF_attempts_status DEFAULT (N'in_progress'),
+    camera_status NVARCHAR(20) NOT NULL CONSTRAINT DF_attempts_cam DEFAULT (N'ready'),
+    CONSTRAINT FK_attempts_student FOREIGN KEY (student_id) REFERENCES dbo.users(id),
+    CONSTRAINT FK_attempts_exam FOREIGN KEY (exam_id) REFERENCES dbo.exams(id),
+    CONSTRAINT CK_attempts_score CHECK (score IS NULL OR (score BETWEEN 0 AND 10)),
+    CONSTRAINT CK_attempts_status CHECK (status IN (N'in_progress', N'submitted', N'violation_locked')),
+    CONSTRAINT CK_attempts_cam CHECK (camera_status IN (N'ready', N'blocked', N'disconnected'))
+);
+
+CREATE TABLE dbo.attempt_details (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    attempt_id BIGINT NOT NULL,
+    question_id BIGINT NOT NULL,
+    selected_answer CHAR(1) NULL,
+    CONSTRAINT FK_attempt_details_attempt FOREIGN KEY (attempt_id) REFERENCES dbo.attempts(id) ON DELETE CASCADE,
+    CONSTRAINT FK_attempt_details_question FOREIGN KEY (question_id) REFERENCES dbo.questions(id),
+    CONSTRAINT UQ_attempt_question UNIQUE (attempt_id, question_id),
+    CONSTRAINT CK_attempt_details_answer CHECK (selected_answer IS NULL OR selected_answer IN ('A', 'B', 'C', 'D'))
+);
+
+CREATE TABLE dbo.ai_logs (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    attempt_id BIGINT NOT NULL,
+    student_id BIGINT NOT NULL,
+    exam_id BIGINT NOT NULL,
+    violation_type NVARCHAR(50) NOT NULL,
+    description NVARCHAR(500) NULL,
+    snapshot_url NVARCHAR(1000) NULL,
+    warning_count INT NOT NULL,
+    created_at DATETIME2(0) NOT NULL CONSTRAINT DF_ai_logs_created_at DEFAULT (SYSDATETIME()),
+    CONSTRAINT FK_ai_logs_attempt FOREIGN KEY (attempt_id) REFERENCES dbo.attempts(id) ON DELETE CASCADE,
+    CONSTRAINT FK_ai_logs_student FOREIGN KEY (student_id) REFERENCES dbo.users(id),
+    CONSTRAINT FK_ai_logs_exam FOREIGN KEY (exam_id) REFERENCES dbo.exams(id),
+    CONSTRAINT CK_ai_logs_warning_count CHECK (warning_count BETWEEN 1 AND 3)
+);
+
+CREATE TABLE dbo.notifications (
+    id BIGINT IDENTITY(1,1) PRIMARY KEY,
+    recipient_id BIGINT NOT NULL,
+    title NVARCHAR(200) NOT NULL,
+    body NVARCHAR(MAX) NOT NULL,
+    is_read BIT NOT NULL CONSTRAINT DF_notif_read DEFAULT (0),
+    created_at DATETIME2(0) NOT NULL CONSTRAINT DF_notif_at DEFAULT (SYSDATETIME()),
+    CONSTRAINT FK_notif_recipient FOREIGN KEY (recipient_id) REFERENCES dbo.users(id) ON DELETE CASCADE
+);
+GO
+
+EXEC(N'
+CREATE UNIQUE INDEX UQ_users_google_sub_notnull
+    ON dbo.users(google_sub) WHERE google_sub IS NOT NULL;
+CREATE UNIQUE INDEX UQ_users_code_notnull
+    ON dbo.users(user_code) WHERE user_code IS NOT NULL;
+CREATE INDEX IX_attempts_student ON dbo.attempts(student_id, id DESC);
+CREATE INDEX IX_attempts_exam ON dbo.attempts(exam_id);
+CREATE INDEX IX_ai_logs_attempt ON dbo.ai_logs(attempt_id, warning_count);
+CREATE INDEX IX_notifications_unread ON dbo.notifications(recipient_id, is_read, created_at DESC);
+');
+GO
+
+SELECT COUNT(*) AS total_tables FROM sys.tables;
+SELECT name AS table_name FROM sys.tables ORDER BY name;
+GO
