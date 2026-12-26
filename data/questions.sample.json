@@ -1,0 +1,32 @@
+[
+  {
+    "id": "Q001",
+    "subjectCode": "INT2204",
+    "topic": "Mạng máy tính",
+    "type": "single_choice",
+    "points": 1,
+    "prompt": "Giao thức nào hoạt động ở tầng Transport và cung cấp truyền tin cậy theo kết nối?",
+    "options": {
+      "A": "UDP",
+      "B": "TCP",
+      "C": "ICMP",
+      "D": "ARP"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "Q002",
+    "subjectCode": "CSDL301",
+    "topic": "Chuẩn hóa CSDL",
+    "type": "single_choice",
+    "points": 1,
+    "prompt": "Điều kiện cốt lõi để một quan hệ đạt chuẩn 3NF (sau khi đã đạt 2NF) là gì?",
+    "options": {
+      "A": "Không có khóa ngoại",
+      "B": "Không có phụ thuộc bắc cầu vào khóa chính",
+      "C": "Mọi cột đều cho phép NULL",
+      "D": "Chỉ có một bảng duy nhất"
+    },
+    "answer": "B"
+  }
+]
