@@ -9,9 +9,27 @@
 | 2 | Thành viên 2 | `25071192` | Thiết kế ERD và lưu trữ dữ liệu |
 
 ## Hướng dẫn cài đặt
-- Mở trực tiếp `index.html` hoặc `login.html` bằng trình duyệt hiện đại (khuyến nghị chạy qua Live Server trong VS Code để cấp quyền camera và nạp tệp ổn định).
+- Mở trực tiếp `index.html` hoặc `login.html` trong thư mục ` pages` bằng trình duyệt hiện đại (khuyến nghị chạy qua Live Server trong VS Code để cấp quyền camera và nạp tệp ổn định).
 - Nếu bật luồng xác thực OTP qua email `@vnu.edu.vn`, khởi chạy dịch vụ backend tại cổng `3001` và cấu hình biến môi trường (như Resend) theo hướng dẫn nội bộ.
 - Bản thực nghiệm hiện lưu dữ liệu trạng thái phía trình duyệt qua `localStorage` (định dạng JSON) thay cho cơ sở dữ liệu quan hệ SQL tập trung.
+
+## Cấu trúc thư mục & file dự án
+
+| Thư mục / File | Vai trò | File thành phần |
+| :--- | :--- | :--- |
+| `data/` | Dữ liệu mẫu phục vụ demo, đối chiếu và nạp thử CSDL | `users.sample.json`, `questions.sample.json`, `lecturers.sample.json`, `assignments.sample.json`, `seed_sample.sql` |
+| `img/` | Ảnh chụp giao diện & minh họa dùng cho README / báo cáo | `landing.png`, `phan-cong.png`, `nguoi-dung.png`, `exam.png` |
+| `mvc/` | Khung tổ chức theo mô hình MVC & logic đồng bộ dữ liệu | `core/config.js`, `models/LecturerModel.js`, `models/schema_3nf.sql`, `controllers/AssignmentController.js`, `views/assignment-sync.js` |
+| `pages/` | Các trang HTML phân theo luồng/vai trò giao diện | `auth/`, `admin/`, `teacher/`, `student/` |
+| `test/` | Bộ kiểm thử giả lập lưu trữ, đồng bộ và kiểm tra schema | `mock-storage.js`, `assignment-sync.test.js`, `smoke-schema.sql` |
+| `.gitignore` | Loại trừ cache, thư mục phụ thuộc và file nhạy cảm khỏi Git | `.phpunit.result.cache`, `vendor/`, `.env` |
+| `README.md` | Tài liệu tổng quan, hướng dẫn và bảng giải thích cấu trúc repo | — |
+| `Thong-tin-nhom.txt` | Thông tin thành viên và phân công đồ án | — |
+| `composer.json` | Khai báo gói phụ thuộc PHP & cấu hình autoload PSR-4 | `require`, `require-dev`, `autoload` |
+| `config` | File cấu hình DB, đường dẫn app và key đồng bộ *(nên đổi tên thành `config.php`)* | `host_name`, `db_name`, `app_path`, `login_path` |
+| `database.zip` | Gói lưu trữ CSDL | — |
+| `package.json` | Khai báo script và phụ thuộc phía JS/tooling | — |
+| `phpunit` | File cấu hình test PHPUnit | `<testsuite>`, `<directory>test</directory>` |
 
 ## Tài khoản đăng nhập
 - **Giảng viên (mẫu thực nghiệm):**
