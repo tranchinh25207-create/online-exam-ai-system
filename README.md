@@ -6,7 +6,7 @@
 | STT | Họ và tên | MSSV | Vai trò |
 | :-: | :--- | :---: | :--- |
 | 1 | Trần Thị Chinh | `25071162` | Phát triển hệ thống & tích hợp giám sát AI |
-| 2 | Thành viên 2 | `25071192` | Thiết kế ERD và lưu trữ dữ liệu |
+| 2 | Nguyễn Ngọc Bích Trà | `25071192` | Thiết kế ERD và lưu trữ dữ liệu |
 
 ## Hướng dẫn cài đặt
 - Mở trực tiếp `index.html` hoặc `login.html` trong thư mục ` pages` bằng trình duyệt hiện đại (khuyến nghị chạy qua Live Server trong VS Code để cấp quyền camera và nạp tệp ổn định).
